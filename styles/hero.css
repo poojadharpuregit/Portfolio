@@ -91,7 +91,7 @@
   position: absolute;
   z-index: 5;
   left: max(var(--gut), env(safe-area-inset-left));
-  bottom: clamp(120px, 17vh, 170px);
+  bottom: max(clamp(44px, 8vh, 88px), env(safe-area-inset-bottom));
   max-width: 540px;
 }
 

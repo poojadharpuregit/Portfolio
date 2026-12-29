@@ -90,7 +90,7 @@
 
   .hero-copy {
     right: max(var(--gut), env(safe-area-inset-right));
-    bottom: 128px;
+    bottom: max(40px, env(safe-area-inset-bottom));
   }
 
   .hero-sub {

@@ -220,14 +220,16 @@ function playHeroIntro(heroEl) {
   gsap.set(nav, { opacity: 0, y: -10 });
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  return tl
-    .to(nav, { opacity: 1, y: 0, duration: 0.9 }, 0)
+  tl.to(nav, { opacity: 1, y: 0, duration: 0.9 }, 0)
     .to(chars, { yPercent: 0, duration: 1.25, stagger: 0.055, ease: 'expo.out' }, 0.05)
     .to($('[data-intro="eyebrow"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 0.5)
     .to(heroLine, { opacity: 1, y: 0, duration: 1 }, 0.7)
     .to($('[data-intro="sub"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 0.95)
-    .to($('[data-intro="cta"]', heroEl), { opacity: 1, y: 0, duration: 0.8 }, 1.15)
-    .to($('[data-intro="proof"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 1.4);
+    .to($('[data-intro="cta"]', heroEl), { opacity: 1, y: 0, duration: 0.8 }, 1.15);
+
+  const proof = $('[data-intro="proof"]', heroEl);
+  if (proof) tl.to(proof, { opacity: 1, y: 0, duration: 0.9 }, 1.4);
+  return tl;
 }
 
 /** Interactive 3D hardcover book tilt + specular sheen. */
