@@ -14,7 +14,7 @@ export const MEDIA = {
   heroMobile: 'https://www.draftly.space/preset-sites/ada-okafor/media/hero-mobile.jpg',
   wheatVideo: 'https://www.draftly.space/preset-sites/ada-okafor/media/wheat.mp4',
   wheatStill: 'https://www.draftly.space/preset-sites/ada-okafor/media/wheat-still.jpg',
-  aboutPortrait: 'https://www.draftly.space/preset-sites/ada-okafor/media/about-portrait.jpg',
+  aboutPortrait: 'assests/potrait.webp',
   bookLinen: 'https://www.draftly.space/preset-sites/ada-okafor/media/book-linen.jpg',
   contactDusk: 'https://www.draftly.space/preset-sites/ada-okafor/media/contact-dusk.jpg',
   handsNotebook: 'https://www.draftly.space/preset-sites/ada-okafor/media/hands-notebook.jpg',
