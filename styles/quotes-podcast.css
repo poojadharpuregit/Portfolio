@@ -1,0 +1,354 @@
+/* ==========================================================================
+   Quotes Carousel (WebGL Wheat Field) & Podcast Audio Player
+   ========================================================================== */
+
+.quotes {
+  min-height: min(100dvh, 860px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  background: var(--quotes-bg) url("https://www.draftly.space/preset-sites/ada-okafor/media/wheat-still.jpg") center / cover;
+  color: var(--ink-light);
+  padding: clamp(80px, 10vw, 140px) 0;
+}
+
+.qbg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.qveil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--scrim-veil), var(--scrim-veil-mid) 70%, var(--scrim-veil-end)),
+    radial-gradient(90% 90% at 30% 50%, var(--scrim-veil-mid), transparent);
+  pointer-events: none;
+}
+
+.qwrap {
+  position: relative;
+  z-index: 2;
+}
+
+.qwrap .eyebrow {
+  color: var(--ink-light-78);
+}
+
+.qmark {
+  width: clamp(48px, 6vw, 84px);
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  opacity: 0.95;
+}
+
+.qstack {
+  display: grid;
+}
+
+.quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  max-width: 100%;
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.qtext {
+  font-size: var(--text-quote);
+  line-height: 1.14;
+  margin: 0;
+  letter-spacing: -0.018em;
+  max-width: 17em;
+}
+
+.quote figcaption {
+  margin-top: 1.8em;
+  display: grid;
+  gap: 3px;
+  font-size: 0.9rem;
+}
+
+.quote figcaption b {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.quote figcaption span {
+  color: var(--gold);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+.qctl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(32px, 5vw, 64px);
+  max-width: 640px;
+}
+
+.qdots {
+  display: flex;
+  gap: 6px;
+}
+
+/* 44x44 touch target with crisp 2px indicator bar */
+.qdot {
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+
+.qdot:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 2px;
+  background: var(--ink-light-34);
+  transition: background 0.4s;
+}
+
+.qdot[aria-current="true"]:before {
+  background: var(--gold);
+}
+
+.qarrows {
+  display: flex;
+  gap: 10px;
+}
+
+.qarrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-light-40);
+  font-size: 1.1rem;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.qarrow:hover {
+  background: var(--gold);
+  color: var(--fg);
+  border-color: var(--gold);
+}
+
+/* Podcast Section */
+.pod-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: var(--gap-grid);
+  align-items: center;
+}
+
+.pod-art {
+  position: relative;
+  max-width: 520px;
+}
+
+.pod-badge {
+  position: absolute;
+  right: -14px;
+  bottom: 28px;
+  background: var(--gold);
+  color: var(--fg);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  gap: 2px;
+  box-shadow: var(--shadow-badge);
+  z-index: 3;
+}
+
+.pod-badge span {
+  font: 700 0.62rem var(--font-text);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.pod-badge b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+.player {
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: var(--radius-player);
+  padding: 22px 24px 18px;
+  margin: 1.6em 0 1.4em;
+  box-shadow: var(--shadow-player);
+}
+
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.play {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+
+.play:hover {
+  transform: scale(1.06);
+}
+
+.play svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.play .ic-pause {
+  display: none;
+}
+
+.player.playing .ic-pause {
+  display: block;
+}
+
+.player.playing .ic-play {
+  display: none;
+}
+
+.player-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.player-meta b {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.player-meta span {
+  font-size: 0.8rem;
+  color: var(--ink-light-66);
+}
+
+.speed {
+  font-weight: 700;
+  font-size: 0.78rem;
+  border: 1px solid var(--ink-light-30);
+  border-radius: var(--radius-pill);
+  padding: 0.5em 0.9em;
+  min-width: 52px;
+  min-height: 44px;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+
+.speed:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 62px;
+  margin: 18px 0 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.wave i {
+  flex: 1;
+  background: var(--ink-light-26);
+  border-radius: 2px;
+  transition: background 0.25s;
+  min-width: 2px;
+}
+
+.wave i.on {
+  background: var(--gold);
+}
+
+.player-time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-light-66);
+}
+
+.eps {
+  list-style: none;
+  margin: 0 0 1.4em;
+  padding: 0;
+}
+
+.eps li {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.eps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ep-no {
+  font: 600 var(--text-eyebrow) var(--font-text);
+  letter-spacing: 0.14em;
+  color: var(--gold-ink);
+  text-transform: uppercase;
+}
+
+.ep-t {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.ep-l {
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+
+.pod-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pod-links a,
+.pod-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 0.6em 1.1em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.3s, color 0.3s;
+}
+
+.pod-links a:hover,
+.pod-links button:hover {
+  background: var(--fg);
+  color: var(--bg);
+}

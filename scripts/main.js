@@ -1,0 +1,539 @@
+/**
+ * Home Page Entry — WebGL Hero, 3D Book, Quotes Carousel,
+ * Podcast Player, Speaking Strip & Contact Forms
+ */
+
+import {
+  $,
+  $$,
+  gsap,
+  prefersReducedMotion,
+  initChrome,
+  initSmoothScroll,
+  handleInitialHash,
+  revealWipe,
+  splitLines,
+  initParallax,
+  initReveals,
+  initDialogs,
+  bindForm,
+} from './shared.js';
+import { createStage, LOOKS, initStrip, initTrail } from './webgl.js';
+import { initVariableWeight } from './weight.js';
+import { BRAND, MEDIA, HOME_CONFIG } from './copy.js';
+
+const DEBUG_MATTE = new URLSearchParams(location.search).has('matte');
+const LANDSCAPE_BOX = [0.705, 0.28, 0.125, 0.24];
+const PORTRAIT_BOX = [0.68, 0.28, 0.125, 0.24];
+
+/** Mount WebGL hero stage, foreground matte cutout, and aligned variable-weight title. */
+function initHero(heroEl) {
+  let stage = null;
+  let weightCtrl = null;
+  let isPortrait = false;
+  let ro = null;
+  let resolveReady = () => {};
+
+  const controller = {
+    ready: new Promise((res) => {
+      resolveReady = res;
+    }),
+    destroy: () => cleanup(),
+    matteOn: false,
+  };
+
+  let anchorX = 0;
+  let anchorChar = null;
+  let baselineY = 0;
+
+  const checkPortrait = () => heroEl.clientWidth / Math.max(1, heroEl.clientHeight) < 0.95;
+
+  const layoutName = () => {
+    if (!stage) return;
+    const w = heroEl.clientWidth;
+    const h = heroEl.clientHeight;
+    const nameEl = $('.name', heroEl);
+    const chars = $$('.ch', nameEl);
+    if (!chars.length) return;
+
+    const pad = Math.max(16, w * 0.04);
+    const maxW = isPortrait ? w - pad * 2 : Math.max(260, w * 0.56 - pad);
+    let size = isPortrait ? Math.min(w * 0.22, h * 0.14) : Math.min(w * 0.12, h * 0.22);
+
+    const measure = () => {
+      heroEl.style.setProperty('--name-size', `${size.toFixed(1)}px`);
+      nameEl.style.left = `${pad.toFixed(1)}px`;
+      nameEl.style.top = '0px';
+      return nameEl.getBoundingClientRect().width;
+    };
+
+    const measuredW = measure();
+    if (measuredW > maxW) {
+      size *= maxW / measuredW;
+      measure();
+    }
+
+    const topY = isPortrait ? Math.max(76, h * 0.11) : Math.max(84, h * 0.13);
+    nameEl.style.left = `${pad.toFixed(1)}px`;
+    nameEl.style.top = `${topY.toFixed(1)}px`;
+  };
+
+  const keepAnchorAligned = () => {
+    if (!anchorChar || !stage) return;
+    const nameEl = $('.name', heroEl);
+    const nr = nameEl.getBoundingClientRect();
+    const cr = anchorChar.getBoundingClientRect();
+    const currentOffset = cr.left + cr.width / 2 - nr.left;
+    const nextLeft = anchorX - currentOffset;
+    const prevLeft = parseFloat(nameEl.style.left || '0');
+    if (Math.abs(nextLeft - prevLeft) > 0.4) {
+      nameEl.style.left = `${nextLeft.toFixed(1)}px`;
+    }
+  };
+
+  let inView = true;
+  new IntersectionObserver((entries) => {
+    inView = entries[0]?.isIntersecting ?? true;
+  }).observe(heroEl);
+
+  gsap.ticker.add(() => {
+    if (inView) keepAnchorAligned();
+  });
+
+  const mount = async () => {
+    isPortrait = checkPortrait();
+    const oldStage = $('canvas.stage', heroEl);
+    const stageCanvas = oldStage.cloneNode(false);
+    oldStage.replaceWith(stageCanvas);
+
+    const oldCutout = $('canvas.cutout', heroEl);
+    const cutoutCanvas = oldCutout.cloneNode(false);
+    oldCutout.replaceWith(cutoutCanvas);
+
+    stageCanvas.style.opacity = '0';
+    cutoutCanvas.style.opacity = '0';
+    heroEl.dataset.mode = isPortrait ? 'portrait' : 'landscape';
+
+    const baseLook = { ...LOOKS.warmFilm };
+    const stageOpts = isPortrait
+      ? {
+          ...baseLook,
+          src: MEDIA.heroMain,
+          zoom: 1.05,
+          focus: [0.68, 0.45],
+          contrast: 1.04,
+          saturation: 0.96,
+          gain: [1.01, 1, 0.97],
+          lift: [0.008, 0.006, 0.004],
+          halation: 0.14,
+          halationColor: '#ffd9a6',
+          grain: 0.06,
+          vignette: 0.28,
+          depth: 0.011,
+          map: { shadow: '#2A1E17', mid: '#B9A981', high: '#F4EEE3', amount: 0.08 },
+          topTint: { color: '#8aa0b0', amount: 0.18, end: 0.42 },
+        }
+      : {
+          ...baseLook,
+          src: MEDIA.heroMain,
+          zoom: 1,
+          focus: [0.5, 0.5],
+          contrast: 1.04,
+          saturation: 0.96,
+          gain: [1.01, 1, 0.97],
+          lift: [0.008, 0.006, 0.004],
+          halation: 0.16,
+          halationColor: '#ffd9a6',
+          grain: 0.06,
+          vignette: 0.28,
+          depth: 0.011,
+          map: { shadow: '#2A1E17', mid: '#B9A981', high: '#F4EEE3', amount: 0.08 },
+          topTint: { color: '#8aa0b0', amount: 0.18, end: 0.42 },
+        };
+
+    stage = await createStage(stageCanvas, {
+      ...stageOpts,
+      pointerTarget: heroEl,
+      onReady: () => {
+        gsap.to(stageCanvas, {
+          opacity: 1,
+          duration: 0.6,
+          ease: 'power1.out',
+        });
+        resolveReady();
+      },
+    });
+
+    controller.matteOn = false;
+    heroEl.classList.add('no-matte');
+    cutoutCanvas.remove();
+    heroEl.style.backgroundImage = '';
+
+    const nameEl = $('.name', heroEl);
+    weightCtrl?.destroy();
+    weightCtrl = initVariableWeight(nameEl, BRAND.heroName, {
+      min: 300,
+      max: 780,
+      radius: isPortrait ? 1.1 : 1.4,
+    });
+
+    layoutName();
+    ro?.disconnect();
+    ro = new ResizeObserver(() => {
+      if (checkPortrait() !== isPortrait) {
+        cleanup(true);
+        mount();
+      } else {
+        layoutName();
+      }
+    });
+    ro.observe(heroEl);
+  };
+
+  const cleanup = (keepObservers = false) => {
+    stage?.destroy();
+    stage = null;
+    if (!keepObservers) {
+      ro?.disconnect();
+      weightCtrl?.destroy();
+    }
+  };
+
+  mount();
+  return controller;
+}
+
+/** Staggered hero entrance sequence. */
+function playHeroIntro(heroEl) {
+  const chars = $$('.ch', heroEl);
+  const heroLine = $$('[data-hero-line]', heroEl);
+  const nav = $$('.nav');
+  const intros = $$('[data-intro]', heroEl);
+
+  if (prefersReducedMotion()) {
+    gsap.set([...intros, ...heroLine, ...nav], { clearProps: 'all' });
+    return gsap.timeline();
+  }
+
+  gsap.set([...intros, ...heroLine], { opacity: 0, y: 16 });
+  gsap.set(chars, { yPercent: 115 });
+  gsap.set(nav, { opacity: 0, y: -10 });
+
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  return tl
+    .to(nav, { opacity: 1, y: 0, duration: 0.9 }, 0)
+    .to(chars, { yPercent: 0, duration: 1.25, stagger: 0.055, ease: 'expo.out' }, 0.05)
+    .to($('[data-intro="eyebrow"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 0.5)
+    .to(heroLine, { opacity: 1, y: 0, duration: 1 }, 0.7)
+    .to($('[data-intro="sub"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 0.95)
+    .to($('[data-intro="cta"]', heroEl), { opacity: 1, y: 0, duration: 0.8 }, 1.15)
+    .to($('[data-intro="proof"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 1.4);
+}
+
+/** Interactive 3D hardcover book tilt + specular sheen. */
+function initBook3D(section) {
+  if (!section) return;
+  const stage = $('[data-book-stage]', section);
+  const rig = $('[data-book-rig]', section);
+  const shadow = $('.book-shadow', section);
+  const gloss = $('.gloss', section);
+  if (!stage || !rig || !shadow || !gloss) return;
+
+  const base = { ry: -26, rx: 7 };
+  if (prefersReducedMotion()) {
+    gsap.set(rig, { rotateY: base.ry, rotateX: base.rx });
+    return;
+  }
+
+  gsap.set(rig, { rotateY: base.ry, rotateX: base.rx, transformPerspective: 0 });
+  const toRy = gsap.quickTo(rig, 'rotateY', { duration: 0.9, ease: 'power3.out' });
+  const toRx = gsap.quickTo(rig, 'rotateX', { duration: 0.9, ease: 'power3.out' });
+  const toSh = gsap.quickTo(shadow, 'x', { duration: 0.9, ease: 'power3.out' });
+
+  let lastMove = -99;
+  let elapsed = 0;
+  let inView = true;
+
+  new IntersectionObserver((entries) => {
+    inView = entries[0]?.isIntersecting ?? true;
+  }).observe(section);
+
+  const pose = (nx, ny) => {
+    toRy(base.ry + nx * 34);
+    toRx(base.rx - ny * 16);
+    toSh(-nx * 30);
+    gloss.style.setProperty('--gx', `${(50 + nx * 45).toFixed(1)}%`);
+    gloss.style.setProperty('--gy', `${(40 - ny * 35).toFixed(1)}%`);
+  };
+
+  section.addEventListener(
+    'pointermove',
+    (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = Math.max(-1.3, Math.min(1.3, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+      const ny = Math.max(
+        -1.3,
+        Math.min(1.3, -((e.clientY - (r.top + r.height / 2)) / (r.height / 2)))
+      );
+      lastMove = elapsed;
+      pose(nx, ny);
+    },
+    { passive: true }
+  );
+
+  gsap.ticker.add((_, dtMs) => {
+    elapsed += dtMs / 1000;
+    if (!inView || elapsed - lastMove < 2.5) return;
+    pose(Math.sin(elapsed * 0.55) * 0.7, Math.sin(elapsed * 0.37 + 1) * 0.4);
+  });
+}
+
+/** Testimonials carousel + WebGL wheat field background. */
+async function initQuotes(section) {
+  if (!section) return;
+  const quotes = $$('.quote', section);
+  const dots = $$('.qdot', section);
+  let active = 0;
+  let timer = 0;
+  let inView = false;
+
+  gsap.set(quotes, { opacity: 0, y: 18 });
+  gsap.set(quotes[0], { opacity: 1, y: 0 });
+
+  const goTo = (nextIdx) => {
+    const target = ((nextIdx % quotes.length) + quotes.length) % quotes.length;
+    if (target === active) return;
+    const prev = quotes[active];
+    const next = quotes[target];
+
+    prev.setAttribute('aria-hidden', 'true');
+    next.removeAttribute('aria-hidden');
+
+    const durOut = prefersReducedMotion() ? 0 : 0.8;
+    const durIn = prefersReducedMotion() ? 0 : 1.1;
+    const delayIn = prefersReducedMotion() ? 0 : 0.25;
+
+    gsap.to(prev, {
+      opacity: 0,
+      y: -14,
+      duration: durOut,
+      ease: 'power2.inOut',
+      overwrite: 'auto',
+    });
+    gsap.fromTo(
+      next,
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: durIn, delay: delayIn, ease: 'power3.out', overwrite: 'auto' }
+    );
+
+    dots.forEach((d, idx) => {
+      if (idx === target) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+    active = target;
+  };
+
+  const restartAuto = () => {
+    clearInterval(timer);
+    if (!prefersReducedMotion() && inView) {
+      timer = window.setInterval(() => goTo(active + 1), 7000);
+    }
+  };
+
+  new IntersectionObserver((entries) => {
+    inView = entries[0]?.isIntersecting ?? false;
+    if (inView) restartAuto();
+    else clearInterval(timer);
+  }).observe(section);
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      restartAuto();
+    });
+  });
+
+  $$('.qarrow', section).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      goTo(active + parseInt(btn.dataset.dir || '1', 10));
+      restartAuto();
+    });
+  });
+
+  const canvas = $('canvas.qbg', section);
+  if (canvas) {
+    await createStage(canvas, {
+      ...LOOKS.warmFilm,
+      src: MEDIA.wheatVideo,
+      poster: MEDIA.wheatStill,
+      playbackRate: 0.7,
+      zoom: 1.12,
+      focus: [0.5, 0.52],
+      contrast: 1.05,
+      saturation: 0.9,
+      gain: [1, 0.96, 0.88],
+      lift: [0.015, 0.01, 0.006],
+      halation: 0.28,
+      halationColor: '#ffd9a0',
+      grain: 0.085,
+      vignette: 0.5,
+      depth: 0.02,
+      map: { shadow: '#2A1E17', mid: '#A8895A', high: '#E9D5A5', amount: 0.32 },
+      pointerTarget: section,
+    });
+  }
+}
+
+const formatTime = (sec) =>
+  `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+
+/** Interactive podcast waveform player with keyboard & pointer scrub + speed control. */
+function initPlayer(section) {
+  const player = $('[data-player]', section);
+  if (!player) return;
+
+  const length = parseFloat(player.dataset.length || String(HOME_CONFIG.podcast.lengthSeconds));
+  const playBtn = $('.play', player);
+  const wave = $('.wave', player);
+  const curLabel = $('.t-cur', player);
+  const speedBtn = $('.speed', player);
+  if (!playBtn || !wave || !curLabel || !speedBtn) return;
+
+  wave.innerHTML = Array.from({ length: 56 }, (_, idx) => {
+    const pct =
+      18 +
+      70 * Math.abs(Math.sin(idx * 0.61) * Math.cos(idx * 0.17 + 1.3)) +
+      12 * Math.abs(Math.sin(idx * 2.3));
+    return `<i style="height:${Math.min(100, pct).toFixed(0)}%"></i>`;
+  }).join('');
+
+  const bars = $$('i', wave);
+  let pos = length * HOME_CONFIG.podcast.initialProgress;
+  let playing = false;
+  let speed = 1;
+  let inView = true;
+  const speeds = [1, 1.25, 1.5, 2];
+
+  const renderProgress = () => {
+    const ratio = pos / length;
+    const activeCount = Math.floor(ratio * bars.length);
+    bars.forEach((bar, i) => bar.classList.toggle('on', i < activeCount));
+    curLabel.textContent = formatTime(pos);
+    wave.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+  };
+  renderProgress();
+
+  const setPlaying = (next) => {
+    playing = next;
+    playBtn.setAttribute('aria-pressed', String(next));
+    playBtn.setAttribute('aria-label', next ? 'Pause episode' : 'Play episode');
+    player.classList.toggle('playing', next);
+    if (!next) {
+      bars.forEach((b) => {
+        b.style.opacity = '';
+      });
+    }
+  };
+
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+
+  speedBtn.addEventListener('click', () => {
+    speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+    speedBtn.textContent = `${speed}×`;
+  });
+
+  const seekClientX = (clientX) => {
+    const rect = wave.getBoundingClientRect();
+    pos = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * length;
+    renderProgress();
+  };
+
+  let scrubbing = false;
+  wave.addEventListener('pointerdown', (e) => {
+    scrubbing = true;
+    wave.setPointerCapture?.(e.pointerId);
+    seekClientX(e.clientX);
+  });
+  wave.addEventListener('pointermove', (e) => {
+    if (scrubbing) seekClientX(e.clientX);
+  });
+  wave.addEventListener('pointerup', () => {
+    scrubbing = false;
+  });
+  wave.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      pos = Math.min(length, pos + 15);
+      renderProgress();
+      e.preventDefault();
+    } else if (e.key === 'ArrowLeft') {
+      pos = Math.max(0, pos - 15);
+      renderProgress();
+      e.preventDefault();
+    }
+  });
+
+  new IntersectionObserver((entries) => {
+    inView = entries[0]?.isIntersecting ?? true;
+  }).observe(player);
+
+  let lastQuarter = -1;
+  gsap.ticker.add((timeSec, dtMs) => {
+    if (!inView || !playing) return;
+    pos += (dtMs / 1000) * speed;
+    if (pos >= length) {
+      pos = 0;
+      setPlaying(false);
+      renderProgress();
+      return;
+    }
+    if (Math.floor(pos * 4) !== lastQuarter) {
+      lastQuarter = Math.floor(pos * 4);
+      renderProgress();
+    }
+    if (!prefersReducedMotion()) {
+      const head = Math.floor((pos / length) * bars.length);
+      for (let i = 0; i < 4; i++) {
+        const bar = bars[head + i];
+        if (bar) {
+          bar.style.opacity = String(0.55 + 0.45 * Math.abs(Math.sin(timeSec * 6 + i)));
+        }
+      }
+    }
+  });
+}
+
+async function boot() {
+  const { wipe } = initChrome();
+  initSmoothScroll();
+  handleInitialHash();
+  initDialogs();
+
+  const heroEl = $('.hero');
+  const heroCtrl = initHero(heroEl);
+
+  splitLines();
+  initParallax();
+  initReveals();
+  initStrip($('[data-strip]'));
+  initTrail($('#speaking'), HOME_CONFIG.speakingTrail);
+  initBook3D($('#book'));
+  initPlayer($('#podcast'));
+  initQuotes($('.quotes'));
+
+  bindForm($('#chapter-form'), [{ name: 'email', type: 'email', msg: HOME_CONFIG.forms.chapterErrors.email }]);
+  bindForm(
+    $('#contact-form'),
+    [
+      { name: 'name', msg: HOME_CONFIG.forms.contactErrors.name },
+      { name: 'email', type: 'email', msg: HOME_CONFIG.forms.contactErrors.email },
+      { name: 'message', msg: HOME_CONFIG.forms.contactErrors.message },
+    ],
+    HOME_CONFIG.forms.contactSending
+  );
+
+  await Promise.race([heroCtrl.ready, new Promise((res) => setTimeout(res, 1100))]);
+  await revealWipe(wipe, 0.05);
+  playHeroIntro(heroEl);
+}
+
+boot();

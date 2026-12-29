@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Hero Sections (Home WebGL Hero, Speaking Hero, Coaching Hero)
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  height: 100dvh;
+  min-height: 620px;
+  background: var(--hero-sky-bg) url("../assests/pooja.png") 68% 35% / cover;
+  color: var(--ink-light);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero[data-mode="portrait"] {
+  background-image: url("../assests/pooja.png");
+  background-position: 68% 35%;
+}
+
+.hero canvas.stage,
+.hero video.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+}
+
+.hero canvas.cutout {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--scrim-left), transparent 58%),
+    linear-gradient(0deg, var(--scrim-bottom), transparent 46%);
+}
+
+/* Display Hero Name placed behind matte cutout */
+.name {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--name-size, 12vw);
+  line-height: 0.9;
+  letter-spacing: -0.028em;
+  font-weight: 300;
+  color: var(--ink-light);
+  user-select: none;
+}
+
+.name .nw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.name .nm {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.07em 0.02em 0.15em;
+  margin: -0.07em -0.02em -0.15em;
+}
+
+.name .ch {
+  display: inline-block;
+  font-variation-settings: "wght" 300, "SOFT" 60;
+  will-change: transform;
+}
+
+.name .sp {
+  display: inline-block;
+  width: 0.22em;
+}
+
+.hero.no-matte .name {
+  z-index: 2;
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 5;
+  left: max(var(--gut), env(safe-area-inset-left));
+  bottom: clamp(120px, 17vh, 170px);
+  max-width: 540px;
+}
+
+.hero-line {
+  font-size: var(--text-hero-line);
+  line-height: 1.04;
+  margin: 0.7em 0 0.45em;
+  color: var(--ink-light);
+}
+
+.hero-line em {
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: clamp(0.92rem, 1vw, 1.02rem);
+  line-height: 1.6;
+  color: var(--ink-light-84);
+  max-width: 46ch;
+  margin: 0 0 1.6em;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-cta .pill {
+  padding: 0.95em 1.5em;
+}
+
+.hero-proof {
+  position: absolute;
+  z-index: 5;
+  left: max(var(--gut), env(safe-area-inset-left));
+  bottom: max(clamp(22px, 4vh, 40px), env(safe-area-inset-bottom));
+  display: flex;
+  gap: clamp(20px, 3.6vw, 56px);
+  list-style: none;
+  margin: 0;
+  padding: 14px 0 0;
+  width: min(660px, 54%);
+  border-top: 1px solid var(--ink-light-28);
+}
+
+.hero-proof li {
+  display: grid;
+  gap: 2px;
+}
+
+.hero-proof b {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero-proof li > span {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  max-width: 17ch;
+  line-height: 1.35;
+}
+
+/* Speaking Page Hero */
+.phero {
+  position: relative;
+  min-height: min(100dvh, 880px);
+  display: grid;
+  align-items: end;
+  color: var(--ink-light);
+  background: var(--phero-bg) url("https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg") 70% 40% / cover;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.phero canvas.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.phero .hero-shade {
+  background:
+    linear-gradient(90deg, var(--scrim-dark-edge), transparent 62%),
+    linear-gradient(0deg, var(--scrim-bottom), transparent 50%);
+}
+
+.phero-copy {
+  position: relative;
+  z-index: 4;
+  padding: 140px 0 clamp(48px, 8vh, 96px);
+  max-width: min(var(--container-max), 100% - var(--gut) * 2);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.phero-copy .h1 {
+  max-width: 11em;
+  margin: 0.35em 0 0.4em;
+  font-size: var(--text-h1-sub);
+}
+
+.phero-copy .h1 em {
+  color: var(--gold);
+}
+
+.phero-copy .lede {
+  color: var(--ink-light-82);
+  max-width: 44ch;
+  margin-bottom: 1.6em;
+}
+
+/* Coaching Programs Page Hero */
+.chero {
+  position: relative;
+  padding: 150px 0 clamp(60px, 8vw, 110px);
+  overflow: clip;
+}
+
+.chero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--linen-tex) center / 560px;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.chero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(32px, 6vw, 100px);
+  align-items: end;
+}
+
+.ptitle {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--text-ptitle);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  margin: 0.1em 0 0.12em;
+  white-space: nowrap;
+  color: var(--fg);
+  user-select: none;
+}
+
+.ptitle .nw {
+  display: inline-block;
+}
+
+.ptitle .nm {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.07em 0.02em 0.15em;
+  margin: -0.07em -0.02em -0.15em;
+}
+
+.ptitle .ch {
+  display: inline-block;
+  font-variation-settings: "wght" 300, "SOFT" 60;
+  will-change: transform;
+}

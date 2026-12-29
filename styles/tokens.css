@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Design Tokens — Ada Okafor
+   All component stylesheets read only these custom properties.
+   ========================================================================== */
+
+:root {
+  /* Core palette */
+  --bg: #F4EEE3;
+  --fg: #2A1E17;
+  --gold: #D9B26A;
+  --sky: #BFD2DD;
+  --sage: #9AA58A;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-text: 'Manrope', system-ui, sans-serif;
+
+  /* Fluid type scale (375px -> 1440px) */
+  --text-h1: clamp(3rem, 8.5vw, 8rem);
+  --text-h1-sub: clamp(2.8rem, 7vw, 6.6rem);
+  --text-ptitle: clamp(4.2rem, 15vw, 14rem);
+  --text-h2: clamp(2.2rem, 5vw, 4.5rem);
+  --text-statement: clamp(1.9rem, 4.2vw, 3.8rem);
+  --text-quote: clamp(1.7rem, 3.9vw, 3.5rem);
+  --text-hero-line: clamp(2rem, 3.6vw, 3.5rem);
+  --text-footer-line: clamp(1.8rem, 3.4vw, 3rem);
+  --text-stat: clamp(2.4rem, 5vw, 4.4rem);
+  --text-price: clamp(2.4rem, 4vw, 3.4rem);
+  --text-lede: clamp(1rem, 1.15vw, 1.15rem);
+  --text-body: 1rem;
+  --text-small: 0.82rem;
+  --text-eyebrow: 0.72rem;
+  --text-chip: 0.68rem;
+
+  /* Derived surface, ink, and state colours (no external hues) */
+  --ink-light: var(--bg);
+  --ink-light-84: color-mix(in srgb, var(--bg) 84%, transparent);
+  --ink-light-82: color-mix(in srgb, var(--bg) 82%, transparent);
+  --ink-light-80: color-mix(in srgb, var(--bg) 80%, transparent);
+  --ink-light-78: color-mix(in srgb, var(--bg) 78%, transparent);
+  --ink-light-76: color-mix(in srgb, var(--bg) 76%, transparent);
+  --ink-light-74: color-mix(in srgb, var(--bg) 74%, transparent);
+  --ink-light-66: color-mix(in srgb, var(--bg) 66%, transparent);
+  --ink-light-62: color-mix(in srgb, var(--bg) 62%, transparent);
+  --ink-light-60: color-mix(in srgb, var(--bg) 60%, transparent);
+  --ink-light-45: color-mix(in srgb, var(--bg) 45%, transparent);
+  --ink-light-40: color-mix(in srgb, var(--bg) 40%, transparent);
+  --ink-light-35: color-mix(in srgb, var(--bg) 35%, transparent);
+  --ink-light-34: color-mix(in srgb, var(--bg) 34%, transparent);
+  --ink-light-30: color-mix(in srgb, var(--bg) 30%, transparent);
+  --ink-light-28: color-mix(in srgb, var(--bg) 28%, transparent);
+  --ink-light-26: color-mix(in srgb, var(--bg) 26%, transparent);
+  --ink-light-22: color-mix(in srgb, var(--bg) 22%, transparent);
+  --ink-light-18: color-mix(in srgb, var(--bg) 18%, transparent);
+  --ink-light-10: color-mix(in srgb, var(--bg) 10%, transparent);
+
+  --soft: color-mix(in srgb, var(--fg) 74%, transparent);
+  --line: color-mix(in srgb, var(--fg) 16%, transparent);
+  --line-strong: color-mix(in srgb, var(--fg) 32%, transparent);
+  --paper: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  --paper-photo: color-mix(in srgb, var(--fg) 20%, var(--bg));
+  --card-warm: #fbf7ef;
+  --nav-glass: color-mix(in srgb, var(--bg) 93%, transparent);
+  --chapter-bg: color-mix(in srgb, var(--bg) 70%, transparent);
+
+  /* Darkened gold ink tuned to pass WCAG 2.2 AA (>= 4.5:1) on --bg */
+  --gold-ink: color-mix(in srgb, var(--gold) 48%, var(--fg));
+  --gold-tint: color-mix(in srgb, var(--gold) 12%, var(--bg));
+  --gold-hover: color-mix(in srgb, var(--gold) 14%, var(--paper));
+  --gold-active: color-mix(in srgb, var(--gold) 20%, transparent);
+  --sage-ring: color-mix(in srgb, var(--sage) 28%, transparent);
+
+  /* Section fallback backgrounds & overlays */
+  --hero-sky-bg: color-mix(in srgb, var(--sky) 56%, var(--fg));
+  --quotes-bg: color-mix(in srgb, var(--gold) 18%, var(--fg));
+  --phero-bg: color-mix(in srgb, var(--fg) 84%, black);
+  --contact-bg: color-mix(in srgb, var(--fg) 92%, var(--gold));
+
+  --scrim-left: color-mix(in srgb, var(--fg) 46%, transparent);
+  --scrim-bottom: color-mix(in srgb, var(--fg) 72%, transparent);
+  --scrim-veil: color-mix(in srgb, var(--fg) 72%, transparent);
+  --scrim-veil-mid: color-mix(in srgb, var(--fg) 32%, transparent);
+  --scrim-veil-end: color-mix(in srgb, var(--fg) 50%, transparent);
+  --scrim-dark-edge: color-mix(in srgb, var(--fg) 78%, black);
+  --scrim-contact-bottom: color-mix(in srgb, var(--fg) 60%, transparent);
+  --scrim-photo-edge: color-mix(in srgb, var(--fg) 28%, transparent);
+  --scrim-photo-gold: color-mix(in srgb, var(--gold) 18%, transparent);
+  --scrim-photo-sage: color-mix(in srgb, var(--sage) 10%, transparent);
+  --scrim-photo-fg: color-mix(in srgb, var(--fg) 10%, transparent);
+
+  /* Book 3D tones */
+  --book-front: color-mix(in srgb, var(--fg) 88%, var(--gold));
+  --book-front-hi: color-mix(in srgb, var(--fg) 78%, var(--gold));
+  --book-spine-mid: color-mix(in srgb, var(--fg) 84%, var(--gold));
+  --book-hinge-dark: color-mix(in srgb, var(--fg) 55%, transparent);
+  --book-hinge-light: color-mix(in srgb, var(--gold) 18%, transparent);
+  --book-edge-ring: color-mix(in srgb, var(--gold) 10%, transparent);
+  --book-gloss: color-mix(in srgb, var(--bg) 34%, transparent);
+  --book-page-a: color-mix(in srgb, var(--bg) 94%, var(--gold));
+  --book-page-b: color-mix(in srgb, var(--bg) 78%, var(--fg));
+  --book-page-c: color-mix(in srgb, var(--bg) 86%, var(--fg));
+  --book-shadow: color-mix(in srgb, var(--fg) 45%, transparent);
+  --book-text-shadow: color-mix(in srgb, var(--fg) 65%, transparent);
+  --book-text-glow: color-mix(in srgb, var(--gold) 45%, transparent);
+
+  /* Validation states (from live reference) */
+  --err: #a6431f;
+  --err-border: #b24a2a;
+
+  /* Spacing & Layout */
+  --gut: clamp(16px, 4vw, 56px);
+  --container-max: 1280px;
+  --sec-pad-y: clamp(80px, 11vw, 170px);
+  --gap-grid: clamp(32px, 6vw, 110px);
+  --gap-cols: clamp(20px, 3vw, 48px);
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-player: 18px;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-pill: 0 14px 30px -14px color-mix(in srgb, var(--fg) 55%, transparent);
+  --shadow-card: 0 40px 80px -40px color-mix(in srgb, var(--fg) 50%, transparent);
+  --shadow-card-soft: 0 40px 90px -50px color-mix(in srgb, var(--fg) 60%, transparent);
+  --shadow-lift: 0 30px 60px -34px color-mix(in srgb, var(--fg) 50%, transparent);
+  --shadow-player: 0 30px 60px -36px color-mix(in srgb, var(--fg) 80%, transparent);
+  --shadow-badge: 0 20px 40px -18px color-mix(in srgb, var(--fg) 60%, transparent);
+  --shadow-trail: 0 22px 44px -12px color-mix(in srgb, var(--fg) 60%, transparent);
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-sig: cubic-bezier(.5, 0, .2, 1);
+
+  /* Inline SVG textures & hosted linen textures */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .09 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.4l2.3 2.3 4.7-5' fill='none' stroke='%232A1E17' stroke-width='1.6'/%3E%3C/svg%3E");
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232A1E17' stroke-width='1.5'/%3E%3C/svg%3E");
+  --linen-tex: url("https://www.draftly.space/preset-sites/ada-okafor/media/linen.jpg");
+  --book-linen-tex: url("https://www.draftly.space/preset-sites/ada-okafor/media/book-linen.jpg");
+}
