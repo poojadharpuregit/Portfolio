@@ -443,26 +443,9 @@
   position: relative;
   list-style: none;
   margin: 0;
-  padding: 0 0 0 28px;
+  padding: 0;
   display: grid;
   gap: clamp(16px, 2.2vw, 24px);
-}
-
-.exp-timeline:before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 22px;
-  bottom: 22px;
-  width: 1px;
-  background: var(--ink-light-22);
-  transform-origin: top;
-  transform: scaleY(0);
-  transition: transform 1.2s var(--ease);
-}
-
-.exp-timeline.in:before {
-  transform: scaleY(1);
 }
 
 .exp-item {
@@ -482,24 +465,6 @@
   transform: translateX(8px);
   border-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 7%, transparent);
-}
-
-.exp-dot {
-  position: absolute;
-  left: -28px;
-  top: 26px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--fg);
-  border: 2px solid var(--gold);
-  transition: transform 0.35s var(--ease), background 0.35s var(--ease), box-shadow 0.35s var(--ease);
-}
-
-.exp-item:hover .exp-dot {
-  background: var(--gold);
-  transform: scale(1.25);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 24%, transparent);
 }
 
 .exp-card-body {
@@ -700,11 +665,10 @@
 .tool-tile:hover,
 .tool-tile:focus-visible,
 .tool-tile.is-active {
-  transform: translateY(-5px) scale(1.05);
-  background: var(--gold);
-  color: var(--fg);
+  transform: translateY(-5px) scale(1.06);
+  background: color-mix(in srgb, var(--fg) 92%, var(--gold));
   border-color: var(--gold);
-  box-shadow: var(--shadow-pill);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--gold) 65%, transparent), 0 0 0 1px var(--gold);
 }
 
 .tool-tile:hover svg,
