@@ -240,12 +240,12 @@
   height: 100%;
   object-fit: cover;
   filter: saturate(0.92) contrast(1.04) sepia(0.08);
-  transition: opacity 0.35s var(--ease), transform 0.7s var(--ease);
+  transition: opacity 0.65s var(--ease), transform 0.85s var(--ease);
 }
 
 .proj-preview.is-swapping .proj-preview-media img {
-  opacity: 0.35;
-  transform: scale(1.04);
+  opacity: 0.2;
+  transform: translate3d(0, -18px, 0);
 }
 
 .proj-preview-media:after {
@@ -276,12 +276,12 @@
   padding: 0 6px 6px;
   display: grid;
   gap: 10px;
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: opacity 0.55s var(--ease), transform 0.75s var(--ease);
 }
 
 .proj-preview.is-swapping .proj-preview-body {
-  opacity: 0.4;
-  transform: translateY(3px);
+  opacity: 0.25;
+  transform: translate3d(0, -12px, 0);
 }
 
 .proj-preview-body h3 {

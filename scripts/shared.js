@@ -650,7 +650,13 @@ export function initReveals(root = document) {
   const reduced = prefersReducedMotion();
   const reveals = $$('[data-reveal]', root);
   if (!reduced && reveals.length) {
-    gsap.set(reveals, { opacity: 0, y: 22 });
+    reveals.forEach((el) => {
+      if (el.dataset.reveal === 'from-right') {
+        gsap.set(el, { opacity: 0, x: 42 });
+      } else {
+        gsap.set(el, { opacity: 0, y: 22 });
+      }
+    });
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -660,6 +666,7 @@ export function initReveals(root = document) {
           const delay = parseFloat(el.dataset.revealDelay || '0');
           gsap.to(el, {
             opacity: 1,
+            x: 0,
             y: 0,
             duration: 0.72,
             delay,
@@ -707,16 +714,16 @@ export function initReveals(root = document) {
     });
   }
 
-  // Pause CSS skills marquee off-screen so zero GPU work runs out of view
-  $$('.bento-strip', root).forEach((strip) => {
+  // Pause CSS skills marquee & about orbit off-screen so zero GPU work runs out of view
+  $$('.bento-strip, .about', root).forEach((el) => {
     if (reduced) return;
     const obs = new IntersectionObserver(
       (entries) => {
-        strip.classList.toggle('in-view', entries[0]?.isIntersecting ?? false);
+        el.classList.toggle('in-view', entries[0]?.isIntersecting ?? false);
       },
       { threshold: 0.02 }
     );
-    obs.observe(strip);
+    obs.observe(el);
   });
 
   // Track active navigation section underline smoothly on scroll
@@ -746,7 +753,7 @@ export function initReveals(root = document) {
     }
   }
 
-  $$('.signature, .exp-art, .exp-timeline, .skills-underline, .principle, .thankyou', root).forEach((el) => {
+  $$('.signature, .exp-art, .exp-timeline, .skills-underline, .principle, .thankyou, .about', root).forEach((el) => {
     if (reduced) {
       el.classList.add('in');
       return;

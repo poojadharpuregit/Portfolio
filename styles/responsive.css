@@ -3,6 +3,7 @@
    ========================================================================== */
 
 @media (max-width: 1000px) {
+
   .pgrid,
   .topics,
   .steps,
@@ -12,6 +13,7 @@
 
   .exp-edu-grid,
   .proj-showcase,
+  .about-layout,
   .principles {
     grid-template-columns: 1fr;
   }
@@ -92,6 +94,7 @@
 }
 
 @media (max-width: 920px) {
+
   .nav ul,
   .nav-cta {
     display: none;
@@ -180,7 +183,7 @@
     bottom: max(18px, env(safe-area-inset-bottom));
   }
 
-  .hero-proof li > span {
+  .hero-proof li>span {
     font-size: 0.62rem;
   }
 
@@ -200,13 +203,12 @@
     line-height: 0.88;
   }
 
-  /* About */
-  .about-grid {
-    gap: 28px;
+  .about-editorial .statement {
+    max-width: none;
   }
 
-  .about-photo {
-    max-width: 100%;
+  .about-links {
+    gap: 10px 24px;
   }
 
   /* Experience & Education */
@@ -506,6 +508,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *:before,
   *:after {
@@ -547,8 +550,22 @@
   }
 
   .principle:before,
-  .thankyou-head:after {
+  .thankyou-head:after,
+  .about-kicker:before,
+  .about-editorial .statement em:after {
     transform: scaleX(1);
     transition: none;
+  }
+
+  .about-art path,
+  .about-art .about-node {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .about-art .about-orbit {
+    animation: none;
   }
 }
