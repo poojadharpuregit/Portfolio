@@ -334,6 +334,10 @@
   color: var(--soft);
 }
 
+.checks li > * {
+  min-width: 0;
+}
+
 .checks li:before {
   content: "";
   width: 18px;
