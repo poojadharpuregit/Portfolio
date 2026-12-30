@@ -43,7 +43,8 @@
   .apply-grid,
   .chero-grid,
   .prog-grid,
-  .prog:nth-of-type(2n) .prog-grid {
+  .prog:nth-of-type(2n) .prog-grid,
+  #proj-civicconnect .prog-grid {
     grid-template-columns: 1fr;
   }
 

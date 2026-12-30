@@ -62,12 +62,12 @@
   <link rel="stylesheet" href="styles/nav-footer.css" />
   <link rel="stylesheet" href="styles/hero.css" />
   <link rel="stylesheet" href="styles/about-speaking.css?v=9" />
-  <link rel="stylesheet" href="styles/programs-book.css?v=5" />
+  <link rel="stylesheet" href="styles/programs-book.css?v=13" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css" />
-  <link rel="stylesheet" href="styles/responsive.css?v=9" />
+  <link rel="stylesheet" href="styles/responsive.css?v=10" />
 
-  <script type="module" src="scripts/main.js"></script>
+  <script type="module" src="scripts/main.js?v=3"></script>
 </head>
 
 <body data-page="home">
@@ -609,7 +609,7 @@
             <a class="proj-row is-active" href="#proj-civicconnect" data-reveal data-reveal-delay="0"
               data-title="CivicConnect AI" data-cat="CivicTech · AI · Geolocation"
               data-stack="Python · FastAPI · Scikit-learn · Leaflet"
-              data-img="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg" data-pos="70% 36%">
+              data-img="assests/Civic%20Connect/Civicconnect1.png" data-pos="50% 50%">
               <span class="proj-row-num">01</span>
               <div class="proj-row-body">
                 <span class="proj-row-cat">CivicTech · AI · Geolocation · Full Stack</span>
@@ -685,9 +685,9 @@
 
           <aside class="proj-preview" data-proj-preview data-reveal data-reveal-delay="0.1">
             <div class="proj-preview-media">
-              <img src="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg"
+              <img src="assests/Civic%20Connect/Civicconnect1.png"
                 alt="CivicConnect AI preview" width="800" height="600" loading="lazy" decoding="async"
-                style="object-position:70% 36%;" data-preview-img />
+                style="object-position:50% 50%;" data-preview-img />
               <span class="proj-preview-badge" data-preview-cat>CivicTech · AI · Geolocation</span>
             </div>
             <div class="proj-preview-body">
@@ -709,11 +709,26 @@
     <section class="prog" id="proj-civicconnect">
       <div class="container prog-grid">
         <div class="prog-photo" data-reveal>
-          <figure class="photo" data-par style="aspect-ratio:4/5;">
-            <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg"
-                alt="CivicConnect AI multilingual civic governance platform" width="800" height="1000" loading="lazy"
-                decoding="async" style="object-position:70% 36%;" /></div>
-          </figure>
+          <div class="proj-slideshow" data-slideshow role="region" aria-label="CivicConnect AI screenshots">
+            <figure class="proj-slide is-active">
+              <img src="assests/Civic%20Connect/Civicconnect1.png" alt="CivicConnect AI landing and submission view" width="1200" height="900" loading="eager" decoding="async" />
+            </figure>
+            <figure class="proj-slide">
+              <img src="assests/Civic%20Connect/Civicconnect2.png" alt="CivicConnect AI multilingual complaint workflow" width="1200" height="900" loading="eager" decoding="async" />
+            </figure>
+            <figure class="proj-slide">
+              <img src="assests/Civic%20Connect/Civicconnect3.png" alt="CivicConnect AI geospatial intelligence dashboard" width="1200" height="900" loading="eager" decoding="async" />
+            </figure>
+            <figure class="proj-slide proj-slide-tall">
+              <img src="assests/Civic%20Connect/Civicconnect4.png" alt="CivicConnect AI analytics and resolution tracking" width="1200" height="900" loading="eager" decoding="async" />
+            </figure>
+            <div class="proj-slide-dots">
+              <button class="proj-slide-dot" type="button" data-slide-dot="0" aria-label="Screenshot 1" aria-current="true"></button>
+              <button class="proj-slide-dot" type="button" data-slide-dot="1" aria-label="Screenshot 2"></button>
+              <button class="proj-slide-dot" type="button" data-slide-dot="2" aria-label="Screenshot 3"></button>
+              <button class="proj-slide-dot" type="button" data-slide-dot="3" aria-label="Screenshot 4"></button>
+            </div>
+          </div>
         </div>
         <div>
           <p class="eyebrow" data-reveal>CivicTech · AI · Geolocation · Full Stack Development</p>
@@ -734,8 +749,15 @@
             <li><span>Developed a Civic Intelligence dashboard with geospatial heatmaps, live notifications, complaint
                 analytics, and an AI-powered chatbot connected to complaint data.</span></li>
           </ul>
-          <p class="proj-stack" data-reveal>Python · FastAPI · SQLite · JavaScript · Scikit-learn · Leaflet ·
-            Tesseract.js</p>
+          <div class="proj-stack-icons" data-reveal>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3.3 6.7 3.3 11s2.4 4.1 2.4 4.1h1.5v-2s-.1-2.4 2.4-2.4h4s2.3 0 2.3-2.2V4.7s.3-2.2-4-2.2Z"/><path fill="#FFD43B" d="M12.1 21.5c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s2.8.3 2.8-4-2.4-4.1-2.4-4.1h-1.5v2s.1 2.4-2.4 2.4h-4s-2.3 0-2.3 2.2v3.8s-.3 2.2 4 2.2Z"/></svg></span>Python</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#009688"/><path fill="#FFFFFF" d="M13 5.5 7.5 13h4.2l-.7 5.5 5.5-7.5h-4.2l.7-5.5Z"/></svg></span>FastAPI</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="2.6" fill="#44A6D6"/><path fill="#003B57" d="M5 6.5v5c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-5c0 1.4-3.1 2.6-7 2.6S5 7.9 5 6.5Z"/><path fill="#0F80CC" d="M5 11.5v5.8c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6v-5.8c0 1.4-3.1 2.6-7 2.6s-7-1.2-7-2.6Z"/></svg></span>SQLite</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E"/><path fill="#1E1E1E" d="M11.2 17.6c0 1.5-.9 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.4.7.9.7.4 0 .7-.2.7-.9v-4.9h1.4v4.7Zm6.5-.2c0 1.4-1 2.4-2.8 2.4-1.3 0-2.2-.6-2.7-1.5l1.2-.7c.3.5.7.9 1.5.9.7 0 1.2-.3 1.2-.8 0-.6-.5-.8-1.4-1.2l-.5-.2c-1.3-.5-2.1-1.2-2.1-2.5 0-1.3 1-2.2 2.5-2.2 1.1 0 1.9.4 2.4 1.3l-1.2.7c-.3-.4-.6-.7-1.2-.7-.6 0-.9.3-.9.7 0 .5.3.7 1.2 1.1l.5.2c1.5.6 2.3 1.2 2.3 2.5Z"/></svg></span>JavaScript</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="13.5" r="5.5" fill="#F7931E"/><circle cx="15.5" cy="9.5" r="4.5" fill="#3499CD" fill-opacity="0.9"/></svg></span>Scikit-learn</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#77B900" d="M19.5 4.5C12 4.5 6.5 9 6.5 16.5c0 .7.1 1.4.2 2 7.5 0 12.8-5.3 12.8-14Z"/><path stroke="#199900" stroke-width="1.5" stroke-linecap="round" d="M5 19.5 15.5 9"/></svg></span>Leaflet</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#60A5FA" stroke-width="1.6" fill="#1E3A8A"/><path d="M8 8.5h8M12 8.5v7.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></span>Tesseract.js</span>
+          </div>
           <a class="pill solid" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>
@@ -764,7 +786,12 @@
                 AI-driven
                 recipe generation for a seamless user experience.</span></li>
           </ul>
-          <p class="proj-stack" data-reveal>Python · React · FastAPI · Generative AI</p>
+          <div class="proj-stack-icons" data-reveal>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3.3 6.7 3.3 11s2.4 4.1 2.4 4.1h1.5v-2s-.1-2.4 2.4-2.4h4s2.3 0 2.3-2.2V4.7s.3-2.2-4-2.2Z"/><path fill="#FFD43B" d="M12.1 21.5c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s2.8.3 2.8-4-2.4-4.1-2.4-4.1h-1.5v2s.1 2.4-2.4 2.4h-4s-2.3 0-2.3 2.2v3.8s-.3 2.2 4 2.2Z"/></svg></span>Python</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="2" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(120 12 12)"/></svg></span>React</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#009688"/><path fill="#FFFFFF" d="M13 5.5 7.5 13h4.2l-.7 5.5 5.5-7.5h-4.2l.7-5.5Z"/></svg></span>FastAPI</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#A855F7" d="M11.5 2.5 13.6 8.4 19.5 10.5 13.6 12.6 11.5 18.5 9.4 12.6 3.5 10.5 9.4 8.4 11.5 2.5Z"/><path fill="#38BDF8" d="M18.5 14.5 19.4 17.1 22 18 19.4 18.9 18.5 21.5 17.6 18.9 15 18 17.6 17.1 18.5 14.5Z"/></svg></span>Generative AI</span>
+          </div>
           <a class="pill solid" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>
@@ -794,8 +821,13 @@
                 metadata, with planned SAM-based image segmentation for automated aquatic plant coverage
                 analysis.</span></li>
           </ul>
-          <p class="proj-stack" data-reveal>Flask · JavaScript · Firebase Authentication · Cloud Firestore · Geolocation
-          </p>
+          <div class="proj-stack-icons" data-reveal>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#F4EEE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5.5L5.5 17a2 2 0 0 0 1.7 3h9.6a2 2 0 0 0 1.7-3L14 8.5V3"/><path d="M7.5 14.5h9" stroke="#D9B26A"/></svg></span>Flask</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E"/><path fill="#1E1E1E" d="M11.2 17.6c0 1.5-.9 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.4.7.9.7.4 0 .7-.2.7-.9v-4.9h1.4v4.7Zm6.5-.2c0 1.4-1 2.4-2.8 2.4-1.3 0-2.2-.6-2.7-1.5l1.2-.7c.3.5.7.9 1.5.9.7 0 1.2-.3 1.2-.8 0-.6-.5-.8-1.4-1.2l-.5-.2c-1.3-.5-2.1-1.2-2.1-2.5 0-1.3 1-2.2 2.5-2.2 1.1 0 1.9.4 2.4 1.3l-1.2.7c-.3-.4-.6-.7-1.2-.7-.6 0-.9.3-.9.7 0 .5.3.7 1.2 1.1l.5.2c1.5.6 2.3 1.2 2.3 2.5Z"/></svg></span>JavaScript</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFA000" d="M5.5 17.6 7.8 4.2a.6.6 0 0 1 1.1-.2l2.6 4.9-6 8.7Z"/><path fill="#FFCA28" d="M18.5 17.6 16.5 6.1a.6.6 0 0 0-1-.3L5.5 17.6l6 3.4a1.2 1.2 0 0 0 1.1 0l5.9-3.4Z"/></svg></span>Firebase Authentication</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F57C00" d="M5.5 17.6 15 8.1l-2.6 4.9-6.9 4.6Z"/><path fill="#FFCA28" d="M18.5 17.6 16.5 6.1a.6.6 0 0 0-1-.3L5.5 17.6l6 3.4a1.2 1.2 0 0 0 1.1 0l5.9-3.4Z"/></svg></span>Cloud Firestore</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path fill="#34D399" d="M12 2.5a6.5 6.5 0 0 0-6.5 6.5c0 4.9 6.5 12.5 6.5 12.5S18.5 13.9 18.5 9A6.5 6.5 0 0 0 12 2.5Z"/><circle cx="12" cy="9" r="2.4" fill="#2A1E17"/></svg></span>Geolocation</span>
+          </div>
           <a class="pill solid" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>
@@ -824,8 +856,16 @@
                 support
                 data consistency, accessibility, and regulatory compliance.</span></li>
           </ul>
-          <p class="proj-stack" data-reveal>React · TypeScript · Python · FastAPI · PostgreSQL · LangGraph · LangChain ·
-            Groq</p>
+          <div class="proj-stack-icons" data-reveal>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="2" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(120 12 12)"/></svg></span>React</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#3178C6"/><path fill="#FFFFFF" d="M6.5 11.2h5.2v1.4H9.9v5.9H8.3v-5.9H6.5v-1.4Zm6.2 5.6c.5.4 1.1.7 1.8.7.7 0 1.1-.3 1.1-.7 0-.5-.4-.7-1.3-1-.9-.3-1.9-.8-1.9-2 0-1.2 1-2.1 2.4-2.1.8 0 1.5.2 2 .6l-.5 1.3c-.4-.3-.9-.5-1.5-.5-.6 0-1 .2-1 .6 0 .4.4.6 1.2.9 1.1.4 2 .9 2 2.1 0 1.3-1 2.2-2.6 2.2-.9 0-1.8-.3-2.3-.7l.6-1.4Z"/></svg></span>TypeScript</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3.3 6.7 3.3 11s2.4 4.1 2.4 4.1h1.5v-2s-.1-2.4 2.4-2.4h4s2.3 0 2.3-2.2V4.7s.3-2.2-4-2.2Z"/><path fill="#FFD43B" d="M12.1 21.5c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s2.8.3 2.8-4-2.4-4.1-2.4-4.1h-1.5v2s.1 2.4-2.4 2.4h-4s-2.3 0-2.3 2.2v3.8s-.3 2.2 4 2.2Z"/></svg></span>Python</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#009688"/><path fill="#FFFFFF" d="M13 5.5 7.5 13h4.2l-.7 5.5 5.5-7.5h-4.2l.7-5.5Z"/></svg></span>FastAPI</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7.2" ry="2.8" fill="#60A5FA"/><path fill="#336791" d="M4.8 6.2v5.4c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8V6.2c0 1.5-3.2 2.8-7.2 2.8S4.8 7.7 4.8 6.2Z"/><path fill="#1D4ED8" d="M4.8 11.8v5.8c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8v-5.8c0 1.5-3.2 2.8-7.2 2.8s-7.2-1.3-7.2-2.8Z"/></svg></span>PostgreSQL</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#34D399" stroke-width="1.6"><circle cx="6" cy="12" r="2.5" fill="#34D399"/><circle cx="17" cy="6.5" r="2.5" fill="#34D399"/><circle cx="17" cy="17.5" r="2.5" fill="#34D399"/><path d="M8.3 10.8 14.7 7.7M8.3 13.2l6.4 3.1"/></svg></span>LangGraph</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#A7F3D0" stroke-width="1.8" stroke-linecap="round"><path d="M9.5 14.5 7 17a3.2 3.2 0 0 1-4.5-4.5l2.5-2.5a3.2 3.2 0 0 1 4.5 0"/><path d="M14.5 9.5 17 7a3.2 3.2 0 0 1 4.5 4.5L19 14a3.2 3.2 0 0 1-4.5 0"/><path d="m9 15 6-6"/></svg></span>LangChain</span>
+            <span class="stack-chip"><span class="stack-chip-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#F55036" stroke-width="2.4"/><path d="M12 12h4.5v3.5" stroke="#F55036" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Groq</span>
+          </div>
           <a class="pill solid" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>

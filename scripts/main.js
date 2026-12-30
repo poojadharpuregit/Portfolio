@@ -613,6 +613,84 @@ function initProjectIndex(section) {
   });
 }
 
+/** Auto-advancing project screenshot slideshow with crossfade & dot controls. */
+function initProjectSlideshows() {
+  $$('[data-slideshow]').forEach((box) => {
+    const slides = $$('.proj-slide', box);
+    const dots = $$('.proj-slide-dot', box);
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer = 0;
+    let leaveTimer = 0;
+    let inView = true;
+    let paused = false;
+
+    const goTo = (next) => {
+      const target = ((next % slides.length) + slides.length) % slides.length;
+      if (target === current) return;
+      const prevEl = slides[current];
+      const nextEl = slides[target];
+
+      slides.forEach((s) => s.classList.remove('is-leaving'));
+      prevEl.classList.remove('is-active');
+      prevEl.classList.add('is-leaving');
+
+      nextEl.classList.remove('is-leaving');
+      void nextEl.offsetWidth; // ensure fresh slide enters from the right
+      requestAnimationFrame(() => {
+        nextEl.classList.add('is-active');
+      });
+
+      clearTimeout(leaveTimer);
+      leaveTimer = window.setTimeout(() => {
+        prevEl.classList.remove('is-leaving');
+      }, 680);
+
+      dots.forEach((d, idx) => {
+        if (idx === target) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      current = target;
+    };
+
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+    };
+
+    const start = () => {
+      stop();
+      if (prefersReducedMotion() || !inView || paused || document.hidden) return;
+      timer = window.setInterval(() => goTo(current + 1), 1000);
+    };
+
+    start();
+
+    new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? true;
+      if (inView) start();
+      else stop();
+    }).observe(box);
+
+    box.addEventListener('pointerenter', () => {
+      paused = true;
+      stop();
+    });
+    box.addEventListener('pointerleave', () => {
+      paused = false;
+      start();
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => {
+        goTo(idx);
+        start();
+      });
+    });
+  });
+}
+
 /** Duplicate marquee items once for a seamless infinite loop. */
 function initSkills(section) {
   const track = $('[data-marquee-track]', section);
@@ -638,6 +716,7 @@ async function boot() {
   initReveals();
   initSkills($('#skills'));
   initProjectIndex($('#projects'));
+  initProjectSlideshows();
   initStrip($('[data-strip]'));
   initTrail($('#speaking'), HOME_CONFIG.speakingTrail);
   initBook3D($('#book'));
