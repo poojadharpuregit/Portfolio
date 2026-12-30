@@ -355,13 +355,12 @@
 
 /* Project Screenshot Slideshow (wide desktop screenshots fill column; tall mobile UI fits height) */
 #proj-civicconnect .prog-grid,
-#proj-lakewatch .prog-grid {
+#proj-aivoa .prog-grid {
   grid-template-columns: 0.95fr 1.15fr;
   gap: clamp(28px, 4.5vw, 72px);
 }
 
-#proj-smartchef .prog-grid,
-#proj-aivoa .prog-grid {
+#proj-lakewatch .prog-grid {
   grid-template-columns: 1.15fr 0.95fr;
   gap: clamp(28px, 4.5vw, 72px);
 }

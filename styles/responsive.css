@@ -45,7 +45,6 @@
   .prog-grid,
   .prog:nth-of-type(2n) .prog-grid,
   #proj-civicconnect .prog-grid,
-  #proj-smartchef .prog-grid,
   #proj-lakewatch .prog-grid,
   #proj-aivoa .prog-grid {
     grid-template-columns: 1fr;
