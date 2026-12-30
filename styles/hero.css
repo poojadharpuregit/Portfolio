@@ -7,14 +7,14 @@
   height: 100svh;
   height: 100dvh;
   min-height: 620px;
-  background: var(--hero-sky-bg) url("../assests/pooja.png") 68% 35% / cover;
+  background: var(--hero-sky-bg) url("../assests/pooja.webp") 68% 35% / cover;
   color: var(--ink-light);
   overflow: hidden;
   isolation: isolate;
 }
 
 .hero[data-mode="portrait"] {
-  background-image: url("../assests/pooja.png");
+  background-image: url("../assests/pooja.webp");
   background-position: 68% 35%;
 }
 

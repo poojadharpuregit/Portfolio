@@ -8,7 +8,7 @@
  */
 
 export const MEDIA = {
-  heroMain: 'assests/pooja.png',
+  heroMain: 'assests/pooja.webp',
   heroVideo: 'https://www.draftly.space/preset-sites/ada-okafor/media/hero.mp4',
   heroPoster: 'https://www.draftly.space/preset-sites/ada-okafor/media/hero-poster.jpg',
   heroMobile: 'https://www.draftly.space/preset-sites/ada-okafor/media/hero-mobile.jpg',
