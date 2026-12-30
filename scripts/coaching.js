@@ -1,5 +1,5 @@
 /**
- * Coaching Programs Page Entry — Variable Title, Program Pre-Select,
+ * Coaching Programs Page Entry - Variable Title, Program Pre-Select,
  * Weekday Slot Picker, FAQ Accordion & Application Form
  */
 

@@ -69,26 +69,63 @@ export function handleInitialHash() {
   }
 }
 
-/** Slide the opening wipe curtain out of view. */
+/** Center-line loading reveal: grows vertical slit from center, then parts curtains left/right. */
 export function revealWipe(wipe, delay = 0.05) {
   if (!wipe) return Promise.resolve();
   return new Promise((resolve) => {
     if (prefersReducedMotion()) {
-      gsap.set(wipe, { yPercent: -100 });
+      gsap.set(wipe, { display: 'none' });
       resolve();
       return;
     }
-    if (wipe.firstElementChild) {
-      gsap.set(wipe.firstElementChild, { opacity: 1 });
+
+    const line = wipe.querySelector('.wipe-line');
+    if (!line) {
+      gsap.to(wipe, {
+        yPercent: -100,
+        duration: 0.8,
+        delay,
+        ease: 'power3.inOut',
+        onComplete: resolve,
+      });
+      setTimeout(resolve, (delay + 0.45) * 1000);
+      return;
     }
-    gsap.to(wipe, {
-      yPercent: -100,
-      duration: 0.8,
+
+    const state = { top: 50, bottom: 50, left: 49.9, right: 50.1 };
+    const applyClip = () => {
+      wipe.style.clipPath = `polygon(0% 0%, ${state.left}% 0%, ${state.left}% ${state.top}%, ${state.left}% ${state.bottom}%, ${state.right}% ${state.bottom}%, ${state.right}% ${state.top}%, ${state.left}% ${state.top}%, ${state.left}% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%)`;
+    };
+
+    const tl = gsap.timeline({
       delay,
-      ease: 'power3.inOut',
-      onComplete: resolve,
+      onComplete: () => {
+        wipe.style.display = 'none';
+        resolve();
+      },
     });
-    setTimeout(resolve, (delay + 0.45) * 1000);
+
+    tl.to(state, {
+      top: 0,
+      bottom: 100,
+      duration: 0.36,
+      ease: 'power3.out',
+      onUpdate: applyClip,
+    })
+      .to(line, { opacity: 0, duration: 0.16, ease: 'power2.out' }, 0.32)
+      .to(
+        state,
+        {
+          left: 0,
+          right: 100,
+          duration: 0.56,
+          ease: 'expo.inOut',
+          onUpdate: applyClip,
+        },
+        0.34
+      );
+
+    setTimeout(resolve, (delay + 0.72) * 1000);
   });
 }
 
@@ -208,7 +245,7 @@ export function initChrome() {
       location.href = url.href;
       return;
     }
-    gsap.set(wipe, { yPercent: 100 });
+    gsap.set(wipe, { display: 'block', clipPath: 'none', yPercent: 100 });
     gsap.to(wipe, {
       yPercent: 0,
       duration: 0.6,
@@ -471,7 +508,7 @@ export function initDialogs() {
       const platform = btn.dataset.platform;
       const note = $('[data-pod-dialog-note]', dlg);
       if (platform && note) {
-        note.textContent = `Selected: ${platform}. Forty minutes, once a fortnight — subscribe via your podcast app or copy the RSS feed below.`;
+        note.textContent = `Selected: ${platform}. Forty minutes, once a fortnight - subscribe via your podcast app or copy the RSS feed below.`;
       }
 
       dlg.hidden = false;
@@ -567,21 +604,19 @@ export function splitLines(root = document) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            gsap.to(words, {
-              yPercent: 0,
-              opacity: 1,
-              duration: 1,
-              stagger: 0.045,
-              ease: 'power3.out',
-              overwrite: 'auto',
-            });
-          } else if (entry.boundingClientRect.top > 0) {
-            gsap.set(words, { yPercent: 112, opacity: 0 });
-          }
+          if (!entry.isIntersecting) return;
+          io.unobserve(el);
+          gsap.to(words, {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.78,
+            stagger: 0.04,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
         });
       },
-      { threshold: 0.2, rootMargin: '0px 0px -5% 0px' }
+      { threshold: 0.15, rootMargin: '0px 0px -4% 0px' }
     );
     io.observe(el);
   });
@@ -610,37 +645,109 @@ export function initParallax(root = document) {
   });
 }
 
-/** Scroll reveals, signature draw-in, and animated stat counters. */
+/** Scroll reveals, staggered section micro-entrances, signature draw-in, and active nav tracking. */
 export function initReveals(root = document) {
+  const reduced = prefersReducedMotion();
   const reveals = $$('[data-reveal]', root);
-  if (!prefersReducedMotion()) {
-    gsap.set(reveals, { opacity: 0, y: 30 });
+  if (!reduced && reveals.length) {
+    gsap.set(reveals, { opacity: 0, y: 22 });
     const revealObs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
           const el = entry.target;
+          revealObs.unobserve(el);
           const delay = parseFloat(el.dataset.revealDelay || '0');
-          if (entry.isIntersecting) {
-            gsap.to(el, {
-              opacity: 1,
-              y: 0,
-              duration: 1,
-              delay,
-              ease: 'power3.out',
-              overwrite: 'auto',
-            });
-          } else if (entry.boundingClientRect.top > 0) {
-            gsap.set(el, { opacity: 0, y: 30 });
-          }
+          gsap.to(el, {
+            opacity: 1,
+            y: 0,
+            duration: 0.72,
+            delay,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          });
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -5% 0px' }
     );
     reveals.forEach((el) => revealObs.observe(el));
   }
 
-  $$('.signature, .exp-art, .exp-timeline, .skills-underline', root).forEach((el) => {
-    if (prefersReducedMotion()) {
+  // Optimized staggered group entrances across About, Experience, Skills, Projects & Footer
+  if (!reduced) {
+    const groups = [
+      { sel: '.bento-chips', child: '.bento-chip', stagger: 0.045, y: 14 },
+      { sel: '.bento-stack', child: '.stack-item', stagger: 0.06, y: 16 },
+      { sel: '.proj-stack-icons', child: '.stack-chip', stagger: 0.035, y: 12 },
+      { sel: '.checks', child: 'li', stagger: 0.065, y: 16 },
+      { sel: '.fcols', child: '.fcol', stagger: 0.075, y: 18 },
+    ];
+    groups.forEach(({ sel, child, stagger, y }) => {
+      $$(sel, root).forEach((container) => {
+        const items = $$(child, container);
+        if (!items.length) return;
+        gsap.set(items, { opacity: 0, y });
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (!entries[0]?.isIntersecting) return;
+            obs.disconnect();
+            gsap.to(items, {
+              opacity: 1,
+              y: 0,
+              duration: 0.56,
+              stagger,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            });
+          },
+          { threshold: 0.15, rootMargin: '0px 0px -4% 0px' }
+        );
+        obs.observe(container);
+      });
+    });
+  }
+
+  // Pause CSS skills marquee off-screen so zero GPU work runs out of view
+  $$('.bento-strip', root).forEach((strip) => {
+    if (reduced) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        strip.classList.toggle('in-view', entries[0]?.isIntersecting ?? false);
+      },
+      { threshold: 0.02 }
+    );
+    obs.observe(strip);
+  });
+
+  // Track active navigation section underline smoothly on scroll
+  const navLinks = $$('.nav ul a');
+  if (navLinks.length) {
+    const sections = navLinks
+      .map((a) => {
+        const hash = a.getAttribute('href')?.split('#')[1];
+        return hash ? { a, el: document.getElementById(hash) } : null;
+      })
+      .filter((item) => item && item.el);
+
+    if (sections.length) {
+      const secObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            sections.forEach(({ a, el }) => {
+              if (el === entry.target) a.setAttribute('aria-current', 'location');
+              else a.removeAttribute('aria-current');
+            });
+          });
+        },
+        { rootMargin: '-40% 0px -48% 0px', threshold: 0 }
+      );
+      sections.forEach(({ el }) => secObs.observe(el));
+    }
+  }
+
+  $$('.signature, .exp-art, .exp-timeline, .skills-underline, .principle, .thankyou', root).forEach((el) => {
+    if (reduced) {
       el.classList.add('in');
       return;
     }
@@ -653,7 +760,7 @@ export function initReveals(root = document) {
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     );
     obs.observe(el);
   });

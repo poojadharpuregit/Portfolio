@@ -1,5 +1,5 @@
 /**
- * Centralized Copy, Media & Configuration Manifest — Pooja Dharpure
+ * Centralized Copy, Media & Configuration Manifest - Pooja Dharpure
  *
  * Edit values here to rebrand or update dynamic states (form messages,
  * podcast metadata, coaching slots, and hosted media URLs).

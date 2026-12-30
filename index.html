@@ -4,18 +4,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Pooja Dharpure — Leadership Coach &amp; Speaker</title>
+  <title>Pooja Dharpure</title>
   <meta name="description"
     content="Personal-brand site for a leadership coach, speaker and author with a WebGL-graded hero, Fraunces soft serif and pages for speaking and coaching programs." />
   <meta name="theme-color" content="#F4EEE3" />
   <link rel="canonical" href="index.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Pooja Dharpure — Leadership Coach &amp; Speaker" />
+  <meta property="og:title" content="Pooja Dharpure - Leadership Coach &amp; Speaker" />
   <meta property="og:description"
     content="Pooja Dharpure is a leadership coach, keynote speaker and author of The Quiet Authority. Lead quieter. Decide clearer." />
   <meta property="og:image" content="assests/potrait.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pooja Dharpure — Leadership Coach &amp; Speaker" />
+  <meta name="twitter:title" content="Pooja Dharpure - Leadership Coach &amp; Speaker" />
   <meta name="twitter:description"
     content="Pooja Dharpure is a leadership coach, keynote speaker and author of The Quiet Authority." />
   <meta name="twitter:image" content="assests/potrait.webp" />
@@ -38,75 +38,27 @@
       inset: 0;
       z-index: 100;
       background: #F4EEE3;
-      display: grid;
-      place-items: center;
       pointer-events: none;
+      clip-path: polygon(0% 0%, 49.9% 0%, 49.9% 50%, 49.9% 50%, 50.1% 50%, 50.1% 50%, 49.9% 50%, 49.9% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%);
+      will-change: clip-path, transform;
     }
 
-    .wipe-mark {
-      display: grid;
-      justify-items: center;
-      gap: 10px;
+    .wipe-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, #D9B26A 18%, #2A1E17 50%, #D9B26A 82%, transparent);
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: center;
+      animation: wipeLineGrow 0.65s cubic-bezier(.22, 1, .36, 1) forwards;
+      will-change: transform, opacity;
     }
 
-    .wipe-sig {
-      width: min(320px, 72vw);
-      color: #2A1E17;
-      overflow: visible;
-    }
-
-    .wipe-sig path {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: wipeDraw 1.15s cubic-bezier(.5, 0, .2, 1) 0.08s forwards;
-    }
-
-    .wipe-sig path:last-child {
-      animation-duration: 0.2s;
-      animation-delay: 0.72s;
-    }
-
-    .wipe-sub {
-      font-family: 'Manrope', system-ui, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #2A1E17;
-      opacity: 0;
-      animation: wipeSub 0.6s ease-out 0.35s forwards;
-    }
-
-    @keyframes wipeDraw {
+    @keyframes wipeLineGrow {
       to {
-        stroke-dashoffset: 0;
-      }
-    }
-
-    @keyframes wipeSub {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      to {
-        opacity: 0.65;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .wipe {
-        padding: 0 20px;
-      }
-
-      .wipe-sig {
-        width: min(230px, 64vw);
-      }
-
-      .wipe-sub {
-        font-size: 0.64rem;
-        letter-spacing: 0.2em;
+        transform: translateX(-50%) scaleY(1);
       }
     }
 
@@ -118,16 +70,16 @@
   </style>
 
   <link rel="stylesheet" href="styles/tokens.css" />
-  <link rel="stylesheet" href="styles/base.css?v=2" />
+  <link rel="stylesheet" href="styles/base.css?v=3" />
   <link rel="stylesheet" href="styles/nav-footer.css?v=3" />
   <link rel="stylesheet" href="styles/hero.css?v=2" />
-  <link rel="stylesheet" href="styles/about-speaking.css?v=10" />
+  <link rel="stylesheet" href="styles/about-speaking.css?v=11" />
   <link rel="stylesheet" href="styles/programs-book.css?v=19" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css?v=4" />
-  <link rel="stylesheet" href="styles/responsive.css?v=16" />
+  <link rel="stylesheet" href="styles/responsive.css?v=18" />
 
-  <script type="module" src="scripts/main.js?v=5"></script>
+  <script type="module" src="scripts/main.js?v=6"></script>
 </head>
 
 <body data-page="home">
@@ -144,7 +96,6 @@
         <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="pill solid nav-cta" href="index.html#contact">Get in touch</a>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"
       aria-controls="menu"><span></span><span></span></button>
   </header>
@@ -207,19 +158,20 @@
         <ul class="principles">
           <li class="principle" data-reveal data-reveal-delay="0">
             <span class="pn">01</span>
-            <h3>Lead quieter</h3>
-            <p>Authority is what is left when you stop adding noise. We remove the performance and keep the standard.
-            </p>
+            <h3>Build thoughtfully</h3>
+            <p>Clean interfaces, structured APIs, and reliable data models. Every layer is built to stay clear as it
+              grows.</p>
           </li>
           <li class="principle" data-reveal data-reveal-delay="0.08">
             <span class="pn">02</span>
-            <h3>Decide clearer</h3>
-            <p>A decision is a sentence you can say in one breath, with the cost named. We practise the sentence.</p>
+            <h3>Ship practical AI</h3>
+            <p>From LangGraph agents to RAG and OCR, AI belongs where it solves real problems-not where it adds noise.
+            </p>
           </li>
           <li class="principle" data-reveal data-reveal-delay="0.16">
             <span class="pn">03</span>
-            <h3>Hold the room</h3>
-            <p>Calm is contagious and so is the opposite. You learn to be the temperature of the room you want.</p>
+            <h3>Own the stack</h3>
+            <p>Frontend responsiveness, backend logic, and deployment working together as one coherent product.</p>
           </li>
         </ul>
       </div>
@@ -755,8 +707,9 @@
                 width="1200" height="900" loading="eager" decoding="async" />
             </figure>
             <figure class="proj-slide">
-              <img src="assests/Civic%20Connect/Civicconnect2.webp" alt="CivicConnect AI multilingual complaint workflow"
-                width="1200" height="900" loading="eager" decoding="async" />
+              <img src="assests/Civic%20Connect/Civicconnect2.webp"
+                alt="CivicConnect AI multilingual complaint workflow" width="1200" height="900" loading="eager"
+                decoding="async" />
             </figure>
             <figure class="proj-slide">
               <img src="assests/Civic%20Connect/Civicconnect3.webp"
@@ -833,7 +786,8 @@
                   <path d="M8 8.5h8M12 8.5v7.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
                 </svg></span>Tesseract.js</span>
           </div>
-          <a class="pill solid" href="https://github.com/poojadharpuregit/CivicConnect-AI" target="_blank" rel="noopener noreferrer" data-reveal>Repo
+          <a class="pill solid" href="https://github.com/poojadharpuregit/CivicConnect-AI" target="_blank"
+            rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
@@ -852,8 +806,8 @@
                 height="941" loading="eager" decoding="async" />
             </figure>
             <figure class="proj-slide">
-              <img src="assests/Jeevan/Jeevan3.webp" alt="Jeevan LakeWatch environmental tracking dashboard" width="1671"
-                height="941" loading="eager" decoding="async" />
+              <img src="assests/Jeevan/Jeevan3.webp" alt="Jeevan LakeWatch environmental tracking dashboard"
+                width="1671" height="941" loading="eager" decoding="async" />
             </figure>
             <div class="proj-slide-dots">
               <button class="proj-slide-dot" type="button" data-slide-dot="0" aria-label="Screenshot 1"
@@ -905,7 +859,8 @@
                   <circle cx="12" cy="9" r="2.4" fill="#2A1E17" />
                 </svg></span>Geolocation</span>
           </div>
-          <a class="pill solid" href="https://github.com/poojadharpuregit/Jeevan-LakeWatch" target="_blank" rel="noopener noreferrer" data-reveal>Repo
+          <a class="pill solid" href="https://github.com/poojadharpuregit/Jeevan-LakeWatch" target="_blank"
+            rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
@@ -916,8 +871,8 @@
         <div class="prog-photo" data-reveal>
           <div class="proj-slideshow" data-slideshow role="region" aria-label="Aivoa screenshots">
             <figure class="proj-slide is-active">
-              <img src="assests/Aivoa/Aivoa1.webp" alt="Aivoa pharmaceutical complaint management interface" width="1671"
-                height="941" loading="eager" decoding="async" />
+              <img src="assests/Aivoa/Aivoa1.webp" alt="Aivoa pharmaceutical complaint management interface"
+                width="1671" height="941" loading="eager" decoding="async" />
             </figure>
             <figure class="proj-slide">
               <img src="assests/Aivoa/Aivoa2.webp" alt="Aivoa NLP extraction and classification workflow" width="1671"
@@ -1000,7 +955,8 @@
                     stroke-linejoin="round" />
                 </svg></span>Groq</span>
           </div>
-          <a class="pill solid" href="https://github.com/poojadharpuregit/aivoa" target="_blank" rel="noopener noreferrer" data-reveal>Repo
+          <a class="pill solid" href="https://github.com/poojadharpuregit/aivoa" target="_blank"
+            rel="noopener noreferrer" data-reveal>Repo
             link <span class="arrow" aria-hidden="true">&#8594;</span></a>
         </div>
       </div>
@@ -1010,15 +966,15 @@
       <div class="contact-bg" aria-hidden="true">
         <figure class="photo" data-par>
           <div class="ph-in">
-            <img src="assests/pooja_footer.png" alt="" width="1672"
-              height="941" loading="lazy" decoding="async" style="object-position:50% 30%;" />
+            <img src="assests/pooja_footer.png" alt="" width="1672" height="941" loading="lazy" decoding="async"
+              style="object-position:50% 30%;" />
           </div>
         </figure>
       </div>
       <div class="container contact-grid">
         <div class="contact-copy">
           <h2 class="h1" data-lines>Let us talk.<br><em>Quietly.</em></h2>
-          <p class="lede" data-reveal>Have a project, internship, or engineering idea in mind? Send a note — I reply
+          <p class="lede" data-reveal>Have a project, internship, or engineering idea in mind? Send a note - I reply
             personally.</p>
         </div>
         <div class="card form-card" data-reveal>
@@ -1095,50 +1051,95 @@
           <div class="fcol">
             <h3 class="eyebrow">Portfolio</h3>
             <ul>
-              <li><a href="index.html#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>About</a></li>
-              <li><a href="index.html#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Experience &amp; Education</a></li>
-              <li><a href="index.html#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>Skills</a></li>
-              <li><a href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Projects</a></li>
+              <li><a href="index.html#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                  </svg>About</a></li>
+              <li><a href="index.html#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </svg>Experience &amp; Education</a></li>
+              <li><a href="index.html#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12" />
+                  </svg>Skills</a></li>
+              <li><a href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" />
+                    <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" />
+                    <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" />
+                    <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" />
+                  </svg>Projects</a></li>
             </ul>
           </div>
           <div class="fcol">
             <h3 class="eyebrow">Communicate</h3>
             <ul>
-              <li><a href="mailto:poojadharpure.mail@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a></li>
-              <li><a href="tel:+919325336296"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>+91 93253 36296</a></li>
-              <li><a href="https://wa.me/919325336296" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z"/><path d="M9.5 9.5c.4 2.2 2.8 4.6 5 5l1.3-1.1 2 .8v1.6a1.5 1.5 0 0 1-1.6 1.5 9.5 9.5 0 0 1-9.5-9.5A1.5 1.5 0 0 1 8.2 6.2h1.6l.8 2-1.1 1.3Z"/></svg>WhatsApp</a></li>
-              <li><a href="assests/PoojaResume.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume</a></li>
+              <li><a href="mailto:poojadharpure.mail@gmail.com"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m4 7 8 6 8-6" />
+                  </svg>Email</a></li>
+              <li><a href="tel:+919325336296"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+                  </svg>+91 93253 36296</a></li>
+              <li><a href="https://wa.me/919325336296" target="_blank" rel="noopener noreferrer"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3Z" />
+                    <path
+                      d="M9.5 9.5c.4 2.2 2.8 4.6 5 5l1.3-1.1 2 .8v1.6a1.5 1.5 0 0 1-1.6 1.5 9.5 9.5 0 0 1-9.5-9.5A1.5 1.5 0 0 1 8.2 6.2h1.6l.8 2-1.1 1.3Z" />
+                  </svg>WhatsApp</a></li>
+              <li><a href="assests/PoojaResume.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+                    <path d="M14 3v5h5M9 13h6M9 17h4" />
+                  </svg>Resume</a></li>
             </ul>
           </div>
           <div class="fcol">
             <h3 class="eyebrow">Elsewhere</h3>
             <ul>
-              <li><a href="https://github.com/poojadharpuregit" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
-              <li><a href="https://www.linkedin.com/in/pooja-dharpure-6b2416393/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>LinkedIn</a></li>
-              <li><a href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12Z"/></svg>Get in touch</a></li>
+              <li><a href="https://github.com/poojadharpuregit" target="_blank" rel="noopener noreferrer"><svg
+                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+                  </svg>GitHub</a></li>
+              <li><a href="https://www.linkedin.com/in/pooja-dharpure-6b2416393/" target="_blank"
+                  rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                  </svg>LinkedIn</a></li>
+              <li><a href="index.html#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12Z" />
+                  </svg>Get in touch</a></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="footer-bot">
         <span>&copy; 2026 Pooja Dharpure</span>
-        <span class="footer-bot-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-11a6 6 0 1 1 12 0c0 5.7-6 11-6 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>Nagpur, India</span>
-        <span class="footer-bot-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>Full Stack Developer · AI Enthusiast</span>
+        <span class="footer-bot-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-6-5.3-6-11a6 6 0 1 1 12 0c0 5.7-6 11-6 11Z" />
+            <circle cx="12" cy="10" r="2.2" />
+          </svg>Nagpur, India</span>
+        <span class="footer-bot-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+          </svg>Full Stack Developer · AI Enthusiast</span>
       </div>
     </div>
   </footer>
 
-  <div class="wipe" aria-hidden="true">
-    <div class="wipe-mark">
-      <svg class="wipe-sig" viewBox="0 0 360 110" fill="none" stroke="currentColor" stroke-width="3.2"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path pathLength="1"
-          d="M24 88 C 30 62 38 30 44 18 C 64 14 90 22 86 40 C 82 56 50 58 34 55 M110 48 C 102 44 90 50 90 61 C 90 71 102 74 111 67 C 118 61 117 49 110 48 C 122 50 134 52 148 48 C 140 44 128 50 128 61 C 128 71 140 74 149 67 C 156 61 155 49 148 48 C 158 51 168 53 178 48 C 178 66 176 96 164 100 C 152 104 156 84 176 74 C 190 66 202 58 214 52 C 224 46 210 44 202 56 C 194 68 208 74 220 62 C 226 56 226 48 226 58 C 226 68 240 72 266 66 C 296 60 326 60 348 52" />
-        <path pathLength="1" d="M179 31 C 181 29 183 31 181 33" />
-      </svg>
-      <span class="wipe-sub">Pooja Dharpure</span>
-    </div>
-  </div>
+  <div class="wipe" aria-hidden="true"><span class="wipe-line"></span></div>
 </body>
 
 </html>

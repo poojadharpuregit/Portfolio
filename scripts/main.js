@@ -1,5 +1,5 @@
 /**
- * Home Page Entry — WebGL Hero, 3D Book, Quotes Carousel,
+ * Home Page Entry - WebGL Hero, 3D Book, Quotes Carousel,
  * Podcast Player, Speaking Strip & Contact Forms
  */
 
@@ -741,11 +741,8 @@ async function boot() {
     HOME_CONFIG.forms.contactSending
   );
 
-  await Promise.all([
-    Promise.race([heroCtrl.ready, new Promise((res) => setTimeout(res, 1200))]),
-    new Promise((res) => setTimeout(res, 1150)),
-  ]);
-  await revealWipe(wipe, 0.08);
+  await Promise.race([heroCtrl.ready, new Promise((res) => setTimeout(res, 750))]);
+  await revealWipe(wipe, 0.05);
   playHeroIntro(heroEl);
 }
 

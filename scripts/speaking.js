@@ -1,5 +1,5 @@
 /**
- * Speaking Page Entry — WebGL Stage Hero, Pointer Trail, FAQ Accordion & Enquiry Form
+ * Speaking Page Entry - WebGL Stage Hero, Pointer Trail, FAQ Accordion & Enquiry Form
  */
 
 import {

@@ -41,8 +41,38 @@
 }
 
 .principle {
-  border-top: 1px solid var(--line);
+  position: relative;
   padding-top: 22px;
+}
+
+.principle:before,
+.principle:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.principle:before {
+  background: var(--line);
+  transition: transform 0.75s var(--ease);
+}
+
+.principle:after {
+  background: var(--gold-ink);
+  transition: transform 0.4s var(--ease);
+}
+
+.principle.in:before {
+  transform: scaleX(1);
+}
+
+.principle:hover:after {
+  transform: scaleX(1);
 }
 
 .pn {
@@ -813,6 +843,11 @@
   box-shadow: var(--shadow-pill);
 }
 
+.bento-chip:hover .chip-badge,
+.stack-item:hover .stack-badge {
+  transform: scale(1.07) rotate(-3deg);
+}
+
 .chip-badge {
   width: 32px;
   height: 32px;
@@ -822,6 +857,7 @@
   place-items: center;
   padding: 6px;
   flex: none;
+  transition: transform 0.3s var(--ease);
 }
 
 .chip-badge svg {
@@ -871,6 +907,7 @@
   place-items: center;
   padding: 8px;
   flex: none;
+  transition: transform 0.3s var(--ease);
 }
 
 .bento-ai .stack-badge {
@@ -935,6 +972,11 @@
   gap: 12px;
   width: max-content;
   animation: skillMarquee 32s linear infinite;
+  animation-play-state: paused;
+}
+
+.bento-strip.in-view .marquee-track {
+  animation-play-state: running;
 }
 
 .bento-strip:hover .marquee-track {
@@ -980,6 +1022,27 @@
   gap: clamp(24px, 5vw, 72px);
 }
 
+.thankyou-head {
+  position: relative;
+}
+
+.thankyou-head:after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.85s var(--ease) 0.15s;
+}
+
+.thankyou.in .thankyou-head:after {
+  transform: scaleX(1);
+}
+
 .thankyou-head .h2 {
   max-width: 10ch;
 }
@@ -1007,7 +1070,28 @@
     gap: 20px;
   }
 
-  .thankyou-head .h2 {
+  .thankyou-head {
+  position: relative;
+}
+
+.thankyou-head:after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin-top: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.85s var(--ease) 0.15s;
+}
+
+.thankyou.in .thankyou-head:after {
+  transform: scaleX(1);
+}
+
+.thankyou-head .h2 {
     max-width: none;
   }
 }
