@@ -189,7 +189,7 @@ h3.serif {
 .statement {
   font-size: var(--text-statement);
   line-height: 1.08;
-  margin: 0.5em 0 0.8em;
+  margin: 0 0 0.8em;
 }
 
 .eyebrow {

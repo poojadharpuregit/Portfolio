@@ -426,7 +426,7 @@ export function initReveals(root = document) {
     reveals.forEach((el) => revealObs.observe(el));
   }
 
-  $$('.signature, .exp-art, .exp-timeline', root).forEach((el) => {
+  $$('.signature, .exp-art, .exp-timeline, .skills-underline', root).forEach((el) => {
     if (prefersReducedMotion()) {
       el.classList.add('in');
       return;

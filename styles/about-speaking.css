@@ -635,37 +635,245 @@
   transform: rotate(30deg);
 }
 
-/* Skills Grid */
-.skills-grid {
+/* Skills Section (Interactive Tool Dock, Reading Desk SVG & Synchronized Lists) */
+.skills-top {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(44px, 6vw, 84px);
+}
+
+.skills-title-wrap {
+  display: inline-block;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.skills-title-wrap .h2 {
+  margin-bottom: 6px;
+}
+
+.skills-underline {
+  width: min(210px, 46vw);
+  height: 12px;
+  color: var(--gold);
+  overflow: visible;
+}
+
+.skills-underline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s var(--ease-sig);
+}
+
+.skills-underline.in path {
+  stroke-dashoffset: 0;
+}
+
+.tool-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tool-tile {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-xl);
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--fg) 80%, var(--gold));
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform 0.35s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.tool-tile svg {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.35s var(--ease);
+}
+
+.tool-tile:hover,
+.tool-tile:focus-visible,
+.tool-tile.is-active {
+  transform: translateY(-5px) scale(1.05);
+  background: var(--gold);
+  color: var(--fg);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-pill);
+}
+
+.tool-tile:hover svg,
+.tool-tile.is-active svg {
+  transform: scale(1.08);
+}
+
+.tool-note-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 2.4em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  color: var(--gold-ink);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.tool-note-row.is-updating {
+  opacity: 0.35;
+  transform: translateY(2px);
+}
+
+/* Reading Desk SVG Illustration */
+.reading-desk {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.desk-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--gold-ink);
+  justify-self: end;
+  margin-right: 12%;
+}
+
+.desk-svg {
+  width: min(340px, 100%);
+  height: auto;
+  overflow: visible;
+}
+
+.desk-book {
+  transition: transform 0.45s var(--ease);
+}
+
+.reading-desk:hover .desk-book:nth-child(odd) {
+  transform: translateX(-4px);
+}
+
+.reading-desk:hover .desk-book:nth-child(even) {
+  transform: translateX(4px);
+}
+
+.desk-steam {
+  animation: deskSteam 2.8s ease-in-out infinite;
+}
+
+.desk-steam-b {
+  animation-delay: 0.9s;
+}
+
+@keyframes deskSteam {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-4px);
+  }
+}
+
+/* Bottom 3-column toolkit grid */
+.skills-bottom {
+  display: grid;
+  grid-template-columns: 0.95fr 1fr 1fr;
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: start;
+}
+
+.skills-summary {
+  display: grid;
+  gap: 1.5em;
+  align-content: start;
+}
+
+.skills-summary .lede {
+  margin-bottom: 0;
+  max-width: 34ch;
+}
+
+.toolkit-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--gold-ink);
+}
+
+.toolkit-note svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  transition: transform 0.35s var(--ease);
+}
+
+.skills-summary:hover .toolkit-note svg {
+  transform: rotate(-12deg) translateY(-2px);
+}
+
+.skill-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
 }
 
-.skill-card {
-  border-right: 1px solid var(--line);
+.skill-row {
   border-bottom: 1px solid var(--line);
-  background: var(--paper);
-  padding: clamp(20px, 2.6vw, 32px);
-  display: grid;
-  gap: 0.55em;
-  transition: background 0.35s var(--ease), transform 0.35s var(--ease);
 }
 
-.skill-card:hover {
-  background: var(--gold-hover);
+.skill-row-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--soft);
+  transition: color 0.25s var(--ease), transform 0.3s var(--ease);
 }
 
-.skill-card b {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+.skill-row-btn:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: 0.45;
+  flex: none;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+
+.skill-row-btn:hover,
+.skill-row-btn:focus-visible,
+.skill-row-btn.is-active {
+  color: var(--fg);
+  transform: translateX(6px);
+}
+
+.skill-row-btn:hover:before,
+.skill-row-btn:focus-visible:before,
+.skill-row-btn.is-active:before {
+  background: var(--gold-ink);
+  opacity: 1;
+  transform: scale(1.35);
 }
 
 /* Closing Thank You Band */

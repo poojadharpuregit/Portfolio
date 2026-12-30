@@ -6,14 +6,24 @@
   .pgrid,
   .topics,
   .steps,
-  .formats,
-  .skills-grid {
+  .formats {
     grid-template-columns: 1fr 1fr;
   }
 
   .exp-edu-grid,
+  .skills-top,
+  .skills-bottom,
   .principles {
     grid-template-columns: 1fr;
+  }
+
+  .reading-desk {
+    justify-items: start;
+  }
+
+  .desk-caption {
+    justify-self: start;
+    margin-right: 0;
   }
 
   .about-grid,
@@ -80,8 +90,7 @@
   .stats,
   .outcomes,
   .two,
-  .inline-form,
-  .skills-grid {
+  .inline-form {
     grid-template-columns: 1fr;
   }
 
@@ -199,7 +208,13 @@
     transition: none;
   }
 
-  .exp-art .exp-orbit {
+  .exp-art .exp-orbit,
+  .desk-steam {
     animation: none;
+  }
+
+  .skills-underline path {
+    stroke-dashoffset: 0;
+    transition: none;
   }
 }
