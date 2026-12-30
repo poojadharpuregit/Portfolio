@@ -28,8 +28,12 @@ export const MEDIA = {
 export const BRAND = {
   name: 'Pooja Dharpure',
   heroName: ['Pooja', 'Dharpure'],
-  email: 'hello@poojadharpure.example',
-  city: 'London · Lagos · everywhere there is a room',
+  email: 'poojadharpure.mail@gmail.com',
+  phone: '+91 93253 36296',
+  whatsapp: 'https://wa.me/919325336296',
+  linkedin: 'https://www.linkedin.com/in/pooja-dharpure-6b2416393/',
+  github: 'https://github.com/poojadharpuregit',
+  city: 'Nagpur, India',
   year: '2026',
   endpoint: '', // Set an API endpoint URL here when wiring live form submission
 };

@@ -184,7 +184,7 @@ export function initChrome() {
     }
 
     const href = link.getAttribute('href') || '';
-    if (!href || href.startsWith('mailto:') || href === '#' || /^https?:/.test(href)) {
+    if (!href || href.startsWith('mailto:') || href.startsWith('tel:') || href === '#' || /^https?:/.test(href)) {
       return;
     }
 
