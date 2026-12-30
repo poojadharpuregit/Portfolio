@@ -509,54 +509,14 @@ function initPlayer(section) {
   });
 }
 
-/** Synchronize interactive tool icon dock, skill list rows, and note readout. */
+/** Duplicate marquee items once for a seamless infinite loop. */
 function initSkills(section) {
-  if (!section) return;
-  const tiles = $$('.tool-tile', section);
-  const rows = $$('.skill-row-btn', section);
-  const noteEl = $('[data-tool-note]', section);
-  if (!tiles.length || !noteEl) return;
-
-  const defaultNote = noteEl.textContent;
-  const notes = new Map();
-  tiles.forEach((t) => {
-    if (t.dataset.skill && t.dataset.note) {
-      notes.set(t.dataset.skill, t.dataset.note);
-    }
-  });
-
-  let pinned = null;
-  let noteTimer = 0;
-
-  const setActive = (key) => {
-    tiles.forEach((t) => t.classList.toggle('is-active', t.dataset.skill === key));
-    rows.forEach((r) => r.classList.toggle('is-active', r.dataset.skill === key));
-
-    const nextText = (key && notes.get(key)) || defaultNote;
-    if (noteEl.textContent === nextText) return;
-    clearTimeout(noteTimer);
-    if (prefersReducedMotion()) {
-      noteEl.textContent = nextText;
-      return;
-    }
-    noteEl.classList.add('is-updating');
-    noteTimer = window.setTimeout(() => {
-      noteEl.textContent = nextText;
-      noteEl.classList.remove('is-updating');
-    }, 110);
-  };
-
-  [...tiles, ...rows].forEach((btn) => {
-    const key = btn.dataset.skill;
-    if (!key) return;
-    btn.addEventListener('pointerenter', () => setActive(key));
-    btn.addEventListener('focus', () => setActive(key));
-    btn.addEventListener('click', () => {
-      pinned = pinned === key ? null : key;
-      setActive(pinned);
-    });
-    btn.addEventListener('pointerleave', () => setActive(pinned));
-    btn.addEventListener('blur', () => setActive(pinned));
+  const track = $('[data-marquee-track]', section);
+  if (!track || prefersReducedMotion()) return;
+  Array.from(track.children).forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    track.appendChild(clone);
   });
 }
 

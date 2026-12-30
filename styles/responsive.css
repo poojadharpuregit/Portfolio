@@ -11,19 +11,17 @@
   }
 
   .exp-edu-grid,
-  .skills-top,
-  .skills-bottom,
   .principles {
     grid-template-columns: 1fr;
   }
 
-  .reading-desk {
-    justify-items: start;
-  }
-
-  .desk-caption {
-    justify-self: start;
-    margin-right: 0;
+  .bento-frontend,
+  .bento-ai,
+  .bento-backend,
+  .bento-data,
+  .bento-strip {
+    grid-column: span 12;
+    grid-row: auto;
   }
 
   .about-grid,
@@ -209,7 +207,7 @@
   }
 
   .exp-art .exp-orbit,
-  .desk-steam {
+  .marquee-track {
     animation: none;
   }
 

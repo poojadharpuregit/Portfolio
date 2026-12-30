@@ -61,11 +61,11 @@
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/nav-footer.css" />
   <link rel="stylesheet" href="styles/hero.css" />
-  <link rel="stylesheet" href="styles/about-speaking.css?v=5" />
+  <link rel="stylesheet" href="styles/about-speaking.css?v=8" />
   <link rel="stylesheet" href="styles/programs-book.css?v=2" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css" />
-  <link rel="stylesheet" href="styles/responsive.css?v=4" />
+  <link rel="stylesheet" href="styles/responsive.css?v=7" />
 
   <script type="module" src="scripts/main.js"></script>
 </head>
@@ -254,237 +254,268 @@
       </div>
     </section>
 
-    <section class="sec" id="skills">
+    <section class="sec skills-sec" id="skills">
       <div class="container">
-        <div class="skills-top">
-          <div class="skills-intro">
-            <div class="skills-title-wrap">
-              <h2 class="h2" data-lines>Skills</h2>
-              <svg class="skills-underline" viewBox="0 0 210 12" aria-hidden="true" fill="none" stroke="currentColor"
-                stroke-width="1.6" stroke-linecap="round">
-                <path pathLength="1" d="M 2 7 Q 65 2 130 6 T 208 4" />
-              </svg>
-            </div>
-
-            <div class="tool-dock" role="group" aria-label="Technical toolkit icons" data-reveal>
-              <!-- Python -->
-              <button class="tool-tile" type="button" data-skill="python" aria-label="Python"
-                data-note="Python — FastAPI backends, NLP pipelines, and automation scripts.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#3776AB" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3.3 6.7 3.3 11s2.4 4.1 2.4 4.1h1.5v-2s-.1-2.4 2.4-2.4h4s2.3 0 2.3-2.2V4.7s.3-2.2-4-2.2Zm-2.3 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z" />
-                  <path fill="#FFD43B" d="M12.1 21.5c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s2.8.3 2.8-4-2.4-4.1-2.4-4.1h-1.5v2s.1 2.4-2.4 2.4h-4s-2.3 0-2.3 2.2v3.8s-.3 2.2 4 2.2Zm2.3-1.3a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6Z" />
-                </svg>
-              </button>
-
-              <!-- JavaScript -->
-              <button class="tool-tile" type="button" data-skill="javascript" aria-label="JavaScript"
-                data-note="JavaScript — Interactive browser experiences, async APIs, and DOM tooling.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E" />
-                  <path fill="#1E1E1E" d="M11.2 17.6c0 1.5-.9 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.4.7.9.7.4 0 .7-.2.7-.9v-4.9h1.4v4.7Zm6.5-.2c0 1.4-1 2.4-2.8 2.4-1.3 0-2.2-.6-2.7-1.5l1.2-.7c.3.5.7.9 1.5.9.7 0 1.2-.3 1.2-.8 0-.6-.5-.8-1.4-1.2l-.5-.2c-1.3-.5-2.1-1.2-2.1-2.5 0-1.3 1-2.2 2.5-2.2 1.1 0 1.9.4 2.4 1.3l-1.2.7c-.3-.4-.6-.7-1.2-.7-.6 0-.9.3-.9.7 0 .5.3.7 1.2 1.1l.5.2c1.5.6 2.3 1.2 2.3 2.5Z" />
-                </svg>
-              </button>
-
-              <!-- HTML5 -->
-              <button class="tool-tile" type="button" data-skill="html" aria-label="HTML"
-                data-note="HTML — Semantic, accessible document structure and SEO-first markup.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#E34F26" d="M4.2 3h15.6l-1.4 15.8L12 20.8l-6.4-2L4.2 3Z" />
-                  <path fill="#EF652A" d="M12 4.3v15.1l5.2-1.6 1.2-13.5H12Z" />
-                  <path fill="#FFFFFF" d="M7.6 6.8h8.8l-.2 2.1H9.9l.2 2.1h5.9l-.5 5.4-3.5 1-3.5-1-.2-2.6h2.1l.1 1.1 1.5.4 1.5-.4.2-1.9H8.1L7.6 6.8Z" />
-                </svg>
-              </button>
-
-              <!-- CSS3 -->
-              <button class="tool-tile" type="button" data-skill="css" aria-label="CSS"
-                data-note="CSS — Fluid clamp() typography, responsive grids, and 60 fps transitions.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#1572B6" d="M4.2 3h15.6l-1.4 15.8L12 20.8l-6.4-2L4.2 3Z" />
-                  <path fill="#33A9DC" d="M12 4.3v15.1l5.2-1.6 1.2-13.5H12Z" />
-                  <path fill="#FFFFFF" d="M7.5 6.8h9l-.2 2.1h-4.4l-.1.1h4.3l-.5 6.3-3.6 1-3.6-1-.2-2.6h2.1l.1 1.1 1.6.4 1.6-.4.2-1.9H7.9l-.2-2.1h4.3l.2-.1H7.7l-.2-2Z" />
-                </svg>
-              </button>
-
-              <!-- C++ -->
-              <button class="tool-tile" type="button" data-skill="cpp" aria-label="C++"
-                data-note="C++ — Data structures, algorithms, and core systems problem-solving.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#00599C" d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z" />
-                  <path fill="#004482" d="M12 12 20.5 17 12 21.8 3.5 17 12 12Z" />
-                  <path fill="#659AD2" d="M12 12 20.5 7v10L12 12Z" />
-                  <path fill="#FFFFFF" d="M11.7 14.3a3.6 3.6 0 1 1 0-4.6l-1.4.8a2 2 0 1 0 0 3l1.4.8Zm3-2.9h.9v-.9h.8v.9h.9v.8h-.9v.9h-.8v-.9h-.9v-.8Zm3.2 0h.9v-.9h.8v.9h.9v.8h-.9v.9h-.8v-.9h-.9v-.8Z" />
-                </svg>
-              </button>
-
-              <!-- React -->
-              <button class="tool-tile" type="button" data-skill="react" aria-label="React"
-                data-note="React — Component architectures, TypeScript UIs, and responsive state flows.">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-                  <circle cx="12" cy="12" r="2" fill="#61DAFB" />
-                  <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" />
-                  <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(60 12 12)" />
-                  <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(120 12 12)" />
-                </svg>
-              </button>
-
-              <!-- REST APIs -->
-              <button class="tool-tile" type="button" data-skill="rest" aria-label="REST APIs"
-                data-note="REST APIs — Clean FastAPI &amp; Flask endpoints, validation, and contract design.">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path stroke="#34D399" d="M7.5 6.5H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2.5" />
-                  <path stroke="#34D399" d="M16.5 6.5H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2.5" />
-                  <path stroke="#6EE7B7" d="M7 10.5h9.5l-2.2-2.2M17 13.5H7.5l2.2 2.2" />
-                </svg>
-              </button>
-
-              <!-- RAG -->
-              <button class="tool-tile" type="button" data-skill="rag" aria-label="RAG"
-                data-note="RAG — Retrieval-augmented generation grounding LLM answers in verified data.">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
-                  <circle cx="10.2" cy="10.2" r="5.5" stroke="#818CF8" stroke-width="1.9" fill="#312E81" fill-opacity="0.35" />
-                  <path d="m14.4 14.4 5.6 5.6" stroke="#A5B4FC" stroke-width="2.1" stroke-linecap="round" />
-                  <path d="M8.3 9.2h3.8M8.3 11.4h2.5" stroke="#E0E7FF" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-              </button>
-
-              <!-- SQL -->
-              <button class="tool-tile" type="button" data-skill="sql" aria-label="SQL"
-                data-note="SQL — Relational schema design, PostgreSQL persistence, and indexed queries.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <ellipse cx="12" cy="6.2" rx="7.2" ry="2.8" fill="#60A5FA" />
-                  <path fill="#2563EB" d="M4.8 6.2v5.4c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8V6.2c0 1.5-3.2 2.8-7.2 2.8S4.8 7.7 4.8 6.2Z" />
-                  <path fill="#1D4ED8" d="M4.8 11.8v5.8c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8v-5.8c0 1.5-3.2 2.8-7.2 2.8s-7.2-1.3-7.2-2.8Z" />
-                </svg>
-              </button>
-
-              <!-- Firebase Firestore -->
-              <button class="tool-tile" type="button" data-skill="firebase" aria-label="Firebase Firestore"
-                data-note="Firebase Firestore — Real-time document sync, authentication, and geo-reports.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#FFA000" d="M5.5 17.6 7.8 4.2a.6.6 0 0 1 1.1-.2l2.6 4.9-6 8.7Z" />
-                  <path fill="#F57C00" d="M5.5 17.6 15 8.1l-2.6 4.9-6.9 4.6Z" />
-                  <path fill="#FFCA28" d="M18.5 17.6 16.5 6.1a.6.6 0 0 0-1-.3L5.5 17.6l6 3.4a1.2 1.2 0 0 0 1.1 0l5.9-3.4Z" />
-                </svg>
-              </button>
-
-              <!-- Generative AI -->
-              <button class="tool-tile" type="button" data-skill="genai" aria-label="Generative AI"
-                data-note="Generative AI — Multi-step LangGraph &amp; LangChain workflows powered by Groq.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="aiGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#38BDF8" />
-                      <stop offset="55%" stop-color="#A855F7" />
-                      <stop offset="100%" stop-color="#F472B6" />
-                    </linearGradient>
-                  </defs>
-                  <path fill="url(#aiGrad)" d="M11.5 2.5 13.6 8.4 19.5 10.5 13.6 12.6 11.5 18.5 9.4 12.6 3.5 10.5 9.4 8.4 11.5 2.5Z" />
-                  <path fill="#38BDF8" d="M18.5 14.5 19.4 17.1 22 18 19.4 18.9 18.5 21.5 17.6 18.9 15 18 17.6 17.1 18.5 14.5Z" />
-                </svg>
-              </button>
-
-              <!-- NLP -->
-              <button class="tool-tile" type="button" data-skill="nlp" aria-label="NLP"
-                data-note="NLP — Entity extraction, summarization, classification, and automated responses.">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path fill="#FB923C" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7Z" />
-                  <path stroke="#FFF7ED" stroke-width="1.7" stroke-linecap="round" d="M7.8 8.5h8.4M7.8 11.8h5.4" />
-                </svg>
-              </button>
-            </div>
-
-            <p class="tool-note-row" data-tool-note aria-live="polite">hover or tap a tool to read my note</p>
-          </div>
-
-          <div class="reading-desk" data-reveal data-reveal-delay="0.1">
-            <span class="desk-caption">
-              on my reading desk
-              <svg width="20" height="18" viewBox="0 0 24 20" aria-hidden="true" fill="none" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 3 C 16 8, 12 11, 5 13" />
-                <path d="M9 9 L4 13 L9 16" />
-              </svg>
-            </span>
-
-            <svg class="desk-svg" viewBox="0 0 340 245" role="img"
-              aria-label="Stack of engineering and AI books with a warm cup of coffee">
-              <!-- Steaming cup -->
-              <g>
-                <path class="desk-steam" d="M162 28 c-2-6 3-10 0-16" fill="none" stroke="#8d6a2a" stroke-width="1.8"
-                  stroke-linecap="round" />
-                <path class="desk-steam desk-steam-b" d="M174 26 c-2-6 3-10 0-16" fill="none" stroke="#8d6a2a"
-                  stroke-width="1.8" stroke-linecap="round" />
-                <path d="M148 38 h40 v20 a14 14 0 0 1-14 14 h-12 a14 14 0 0 1-14-14 Z" fill="#F4EEE3" stroke="#2A1E17"
-                  stroke-width="2" />
-                <path d="M188 44 h7 a7 7 0 0 1 0 14 h-7" fill="none" stroke="#2A1E17" stroke-width="2"
-                  stroke-linecap="round" />
-              </g>
-              <!-- Stacked books in palette colours -->
-              <g class="desk-book" transform="rotate(-1.2 170 90)">
-                <rect x="64" y="74" width="212" height="30" rx="5" fill="#2A1E17" />
-                <text x="170" y="93" text-anchor="middle" fill="#F4EEE3" font-family="Manrope, sans-serif"
-                  font-size="10.5" letter-spacing="1.4" font-weight="600">DESIGNING DATA SYSTEMS</text>
-              </g>
-              <g class="desk-book" transform="rotate(1.4 170 122)">
-                <rect x="74" y="106" width="196" height="29" rx="5" fill="#BFD2DD" stroke="#2A1E17"
-                  stroke-width="1.2" />
-                <text x="172" y="124" text-anchor="middle" fill="#2A1E17" font-family="Manrope, sans-serif"
-                  font-size="10" letter-spacing="1.2" font-weight="600">BUILDING LLM APPLICATIONS</text>
-              </g>
-              <g class="desk-book" transform="rotate(-0.8 170 154)">
-                <rect x="46" y="137" width="246" height="31" rx="5" fill="#D9B26A" />
-                <text x="169" y="156" text-anchor="middle" fill="#2A1E17" font-family="Manrope, sans-serif"
-                  font-size="10.5" letter-spacing="1.5" font-weight="700">CLEAN ARCHITECTURE</text>
-              </g>
-              <g class="desk-book" transform="rotate(0.9 170 186)">
-                <rect x="56" y="170" width="228" height="30" rx="5" fill="#9AA58A" />
-                <text x="170" y="189" text-anchor="middle" fill="#2A1E17" font-family="Manrope, sans-serif"
-                  font-size="10" letter-spacing="1.3" font-weight="600">HANDS-ON MACHINE LEARNING</text>
-              </g>
-              <g class="desk-book" transform="rotate(-0.6 170 218)">
-                <rect x="50" y="202" width="240" height="30" rx="5" fill="#2A1E17" />
-                <text x="170" y="221" text-anchor="middle" fill="#D9B26A" font-family="Manrope, sans-serif"
-                  font-size="10" letter-spacing="1.4" font-weight="600">THE PRAGMATIC PROGRAMMER</text>
-              </g>
-              <path d="M36 238 H304" stroke="#D9B26A" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </div>
+        <div class="skills-header">
+          <h2 class="h2" data-lines>Skills &amp; <em>craft</em>.</h2>
+          <p class="lede" data-reveal>Languages, interfaces, databases, and applied AI — framed by how they work together in production.</p>
         </div>
 
-        <div class="skills-bottom">
-          <div class="skills-summary" data-reveal>
-            <p class="lede">Languages, frameworks, databases, and applied AI systems across the stack — keeping products
-              fast, thoughtful, and dependable.</p>
-            <span class="toolkit-note">
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        <div class="bento-grid">
+          <!-- Frame 1: Frontend & Core Languages -->
+          <article class="bento-frame bento-frontend" data-reveal data-reveal-delay="0">
+            <div class="bento-top">
+              <div>
+                <span class="bento-kicker">01 · Interface &amp; Foundations</span>
+                <h3>Frontend &amp; Core</h3>
+                <p class="bento-desc">Crafting responsive, accessible interfaces backed by strong algorithmic fundamentals.</p>
+              </div>
+              <svg class="bento-svg-deco" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="8" width="36" height="28" rx="4" />
+                <path d="M6 16h36M17 24l-4 4 4 4M31 24l4 4-4 4M26 22l-4 12" />
               </svg>
-              there’s plenty more in my toolkit
-            </span>
+            </div>
+
+            <div class="bento-chips">
+              <div class="bento-chip">
+                <span class="chip-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E" />
+                    <path fill="#1E1E1E" d="M11.2 17.6c0 1.5-.9 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.4.7.9.7.4 0 .7-.2.7-.9v-4.9h1.4v4.7Zm6.5-.2c0 1.4-1 2.4-2.8 2.4-1.3 0-2.2-.6-2.7-1.5l1.2-.7c.3.5.7.9 1.5.9.7 0 1.2-.3 1.2-.8 0-.6-.5-.8-1.4-1.2l-.5-.2c-1.3-.5-2.1-1.2-2.1-2.5 0-1.3 1-2.2 2.5-2.2 1.1 0 1.9.4 2.4 1.3l-1.2.7c-.3-.4-.6-.7-1.2-.7-.6 0-.9.3-.9.7 0 .5.3.7 1.2 1.1l.5.2c1.5.6 2.3 1.2 2.3 2.5Z" />
+                  </svg>
+                </span>
+                <span>JavaScript</span>
+              </div>
+
+              <div class="bento-chip">
+                <span class="chip-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                    <circle cx="12" cy="12" r="2" fill="#61DAFB" />
+                    <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" />
+                    <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(60 12 12)" />
+                    <ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(120 12 12)" />
+                  </svg>
+                </span>
+                <span>React</span>
+              </div>
+
+              <div class="bento-chip">
+                <span class="chip-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#E34F26" d="M4.2 3h15.6l-1.4 15.8L12 20.8l-6.4-2L4.2 3Z" />
+                    <path fill="#EF652A" d="M12 4.3v15.1l5.2-1.6 1.2-13.5H12Z" />
+                    <path fill="#FFFFFF" d="M7.6 6.8h8.8l-.2 2.1H9.9l.2 2.1h5.9l-.5 5.4-3.5 1-3.5-1-.2-2.6h2.1l.1 1.1 1.5.4 1.5-.4.2-1.9H8.1L7.6 6.8Z" />
+                  </svg>
+                </span>
+                <span>HTML</span>
+              </div>
+
+              <div class="bento-chip">
+                <span class="chip-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#1572B6" d="M4.2 3h15.6l-1.4 15.8L12 20.8l-6.4-2L4.2 3Z" />
+                    <path fill="#33A9DC" d="M12 4.3v15.1l5.2-1.6 1.2-13.5H12Z" />
+                    <path fill="#FFFFFF" d="M7.5 6.8h9l-.2 2.1h-4.4l-.1.1h4.3l-.5 6.3-3.6 1-3.6-1-.2-2.6h2.1l.1 1.1 1.6.4 1.6-.4.2-1.9H7.9l-.2-2.1h4.3l.2-.1H7.7l-.2-2Z" />
+                  </svg>
+                </span>
+                <span>CSS</span>
+              </div>
+
+              <div class="bento-chip">
+                <span class="chip-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#00599C" d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z" />
+                    <path fill="#004482" d="M12 12 20.5 17 12 21.8 3.5 17 12 12Z" />
+                    <path fill="#659AD2" d="M12 12 20.5 7v10L12 12Z" />
+                    <path fill="#FFFFFF" d="M11.7 14.3a3.6 3.6 0 1 1 0-4.6l-1.4.8a2 2 0 1 0 0 3l1.4.8Zm3-2.9h.9v-.9h.8v.9h.9v.8h-.9v.9h-.8v-.9h-.9v-.8Zm3.2 0h.9v-.9h.8v.9h.9v.8h-.9v.9h-.8v-.9h-.9v-.8Z" />
+                  </svg>
+                </span>
+                <span>C++</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 2: Applied AI & NLP (Dark Signature Frame) -->
+          <article class="bento-frame bento-ai" data-reveal data-reveal-delay="0.08">
+            <div class="bento-top">
+              <div>
+                <span class="bento-kicker">02 · Intelligent Systems</span>
+                <h3>Applied AI &amp; NLP</h3>
+                <p class="bento-desc">Agentic workflows, retrieval grounding, and automated language pipelines.</p>
+              </div>
+              <svg class="bento-svg-deco" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+                <circle cx="24" cy="24" r="18" stroke-dasharray="3 4" />
+                <circle cx="24" cy="24" r="10" />
+                <path d="M24 2v8M24 38v8M2 24h8M38 24h8" />
+              </svg>
+            </div>
+
+            <div class="bento-ai-flow" aria-hidden="true">
+              <span>Extract</span><i>&#8594;</i>
+              <span>Retrieve</span><i>&#8594;</i>
+              <span>Reason</span><i>&#8594;</i>
+              <span>Respond</span>
+            </div>
+
+            <div class="bento-stack">
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="aiGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38BDF8" />
+                        <stop offset="55%" stop-color="#A855F7" />
+                        <stop offset="100%" stop-color="#F472B6" />
+                      </linearGradient>
+                    </defs>
+                    <path fill="url(#aiGrad)" d="M11.5 2.5 13.6 8.4 19.5 10.5 13.6 12.6 11.5 18.5 9.4 12.6 3.5 10.5 9.4 8.4 11.5 2.5Z" />
+                    <path fill="#38BDF8" d="M18.5 14.5 19.4 17.1 22 18 19.4 18.9 18.5 21.5 17.6 18.9 15 18 17.6 17.1 18.5 14.5Z" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>Generative AI</b>
+                  <span>LangGraph · LangChain · Groq workflows</span>
+                </div>
+              </div>
+
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                    <circle cx="10.2" cy="10.2" r="5.5" stroke="#818CF8" stroke-width="1.9" fill="#312E81" fill-opacity="0.35" />
+                    <path d="m14.4 14.4 5.6 5.6" stroke="#A5B4FC" stroke-width="2.1" stroke-linecap="round" />
+                    <path d="M8.3 9.2h3.8M8.3 11.4h2.5" stroke="#E0E7FF" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>RAG</b>
+                  <span>Grounded retrieval &amp; cited answers</span>
+                </div>
+              </div>
+
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#FB923C" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7Z" />
+                    <path stroke="#FFF7ED" stroke-width="1.7" stroke-linecap="round" d="M7.8 8.5h8.4M7.8 11.8h5.4" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>NLP</b>
+                  <span>Entity extraction, classification &amp; summaries</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 3: Backend & APIs (Gold-Tinted Frame) -->
+          <article class="bento-frame bento-backend" data-reveal data-reveal-delay="0.12">
+            <div class="bento-top">
+              <div>
+                <span class="bento-kicker">03 · Server &amp; Services</span>
+                <h3>Backend &amp; APIs</h3>
+              </div>
+              <svg class="bento-svg-deco" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <path d="M8 17h26l-5-5M40 31H14l5 5" />
+              </svg>
+            </div>
+
+            <div class="bento-stack">
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#3776AB" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3.3 6.7 3.3 11s2.4 4.1 2.4 4.1h1.5v-2s-.1-2.4 2.4-2.4h4s2.3 0 2.3-2.2V4.7s.3-2.2-4-2.2Zm-2.3 1.3a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z" />
+                    <path fill="#FFD43B" d="M12.1 21.5c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s2.8.3 2.8-4-2.4-4.1-2.4-4.1h-1.5v2s.1 2.4-2.4 2.4h-4s-2.3 0-2.3 2.2v3.8s-.3 2.2 4 2.2Zm2.3-1.3a.8.8 0 1 1 0-1.6.8.8 0 0 1 0-1.6Z" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>Python</b>
+                  <span>FastAPI · Flask · Automation</span>
+                </div>
+              </div>
+
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="#34D399" d="M7.5 6.5H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2.5" />
+                    <path stroke="#34D399" d="M16.5 6.5H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2.5" />
+                    <path stroke="#6EE7B7" d="M7 10.5h9.5l-2.2-2.2M17 13.5H7.5l2.2 2.2" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>REST APIs</b>
+                  <span>Validation · Uploads · Workflows</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 4: Data & Cloud (Sky-Tinted Frame) -->
+          <article class="bento-frame bento-data" data-reveal data-reveal-delay="0.16">
+            <div class="bento-top">
+              <div>
+                <span class="bento-kicker">04 · Persistence</span>
+                <h3>Data &amp; Cloud</h3>
+              </div>
+              <svg class="bento-svg-deco" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3">
+                <ellipse cx="24" cy="14" rx="14" ry="5" />
+                <path d="M10 14v10c0 2.8 6.3 5 14 5s14-2.2 14-5V14M10 24v10c0 2.8 6.3 5 14 5s14-2.2 14-5V24" />
+              </svg>
+            </div>
+
+            <div class="bento-stack">
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="6.2" rx="7.2" ry="2.8" fill="#60A5FA" />
+                    <path fill="#2563EB" d="M4.8 6.2v5.4c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8V6.2c0 1.5-3.2 2.8-7.2 2.8S4.8 7.7 4.8 6.2Z" />
+                    <path fill="#1D4ED8" d="M4.8 11.8v5.8c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8v-5.8c0 1.5-3.2 2.8-7.2 2.8s-7.2-1.3-7.2-2.8Z" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>SQL</b>
+                  <span>PostgreSQL · Schemas</span>
+                </div>
+              </div>
+
+              <div class="stack-item">
+                <span class="stack-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#FFA000" d="M5.5 17.6 7.8 4.2a.6.6 0 0 1 1.1-.2l2.6 4.9-6 8.7Z" />
+                    <path fill="#F57C00" d="M5.5 17.6 15 8.1l-2.6 4.9-6.9 4.6Z" />
+                    <path fill="#FFCA28" d="M18.5 17.6 16.5 6.1a.6.6 0 0 0-1-.3L5.5 17.6l6 3.4a1.2 1.2 0 0 0 1.1 0l5.9-3.4Z" />
+                  </svg>
+                </span>
+                <div class="stack-meta">
+                  <b>Firebase Firestore</b>
+                  <span>Auth · Geo-sync</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Frame 5: Full-Width Kinetic Toolkit Strip (Sage-Tinted Frame) -->
+          <div class="bento-frame bento-strip" data-reveal data-reveal-delay="0.2">
+            <div class="bento-strip-head">
+              <span class="bento-kicker">05 · Full Stack Continuum</span>
+              <span class="bento-strip-note">hover strip to pause</span>
+            </div>
+            <div class="marquee-wrap">
+              <div class="marquee-track" data-marquee-track>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.9 2.5c-4.4 0-4.1 1.9-4.1 1.9v2h4.2v.6H6.1S3.3 6.7 3.3 11s2.4 4.1 2.4 4.1h1.5v-2s-.1-2.4 2.4-2.4h4s2.3 0 2.3-2.2V4.7s.3-2.2-4-2.2Z"/><path fill="#FFD43B" d="M12.1 21.5c4.4 0 4.1-1.9 4.1-1.9v-2H12v-.6h5.9s2.8.3 2.8-4-2.4-4.1-2.4-4.1h-1.5v2s.1 2.4-2.4 2.4h-4s-2.3 0-2.3 2.2v3.8s-.3 2.2 4 2.2Z"/></svg></span>Python</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3" fill="#F7DF1E"/><path fill="#1E1E1E" d="M11.2 17.6c0 1.5-.9 2.2-2.2 2.2-.9 0-1.6-.4-2-1.1l1.2-.7c.2.4.4.7.9.7.4 0 .7-.2.7-.9v-4.9h1.4v4.7Zm6.5-.2c0 1.4-1 2.4-2.8 2.4-1.3 0-2.2-.6-2.7-1.5l1.2-.7c.3.5.7.9 1.5.9.7 0 1.2-.3 1.2-.8 0-.6-.5-.8-1.4-1.2l-.5-.2c-1.3-.5-2.1-1.2-2.1-2.5 0-1.3 1-2.2 2.5-2.2 1.1 0 1.9.4 2.4 1.3l-1.2.7c-.3-.4-.6-.7-1.2-.7-.6 0-.9.3-.9.7 0 .5.3.7 1.2 1.1l.5.2c1.5.6 2.3 1.2 2.3 2.5Z"/></svg></span>JavaScript</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="12" cy="12" r="2" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.7" stroke="#61DAFB" stroke-width="1.35" transform="rotate(120 12 12)"/></svg></span>React</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E34F26" d="M4.2 3h15.6l-1.4 15.8L12 20.8l-6.4-2L4.2 3Z"/><path fill="#FFF" d="M7.6 6.8h8.8l-.2 2.1H9.9l.2 2.1h5.9l-.5 5.4-3.5 1-3.5-1-.2-2.6h2.1l.1 1.1 1.5.4 1.5-.4.2-1.9H8.1L7.6 6.8Z"/></svg></span>HTML</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1572B6" d="M4.2 3h15.6l-1.4 15.8L12 20.8l-6.4-2L4.2 3Z"/><path fill="#FFF" d="M7.5 6.8h9l-.2 2.1h-4.4l-.1.1h4.3l-.5 6.3-3.6 1-3.6-1-.2-2.6h2.1l.1 1.1 1.6.4 1.6-.4.2-1.9H7.9l-.2-2.1h4.3l.2-.1H7.7l-.2-2Z"/></svg></span>CSS</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00599C" d="M12 2.2 20.5 7v10L12 21.8 3.5 17V7L12 2.2Z"/><path fill="#FFF" d="M11.7 14.3a3.6 3.6 0 1 1 0-4.6l-1.4.8a2 2 0 1 0 0 3l1.4.8Zm3-2.9h.9v-.9h.8v.9h.9v.8h-.9v.9h-.8v-.9h-.9v-.8Zm3.2 0h.9v-.9h.8v.9h.9v.8h-.9v.9h-.8v-.9h-.9v-.8Z"/></svg></span>C++</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round"><path stroke="#34D399" d="M7.5 6.5H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2.5M16.5 6.5H19a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-2.5"/><path stroke="#6EE7B7" d="M8 12h8"/></svg></span>REST APIs</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="10.2" cy="10.2" r="5.5" stroke="#818CF8" stroke-width="1.9"/><path d="m14.4 14.4 5.6 5.6" stroke="#A5B4FC" stroke-width="2.1" stroke-linecap="round"/></svg></span>RAG</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6.2" rx="7.2" ry="2.8" fill="#60A5FA"/><path fill="#2563EB" d="M4.8 6.2v5.4c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8V6.2c0 1.5-3.2 2.8-7.2 2.8S4.8 7.7 4.8 6.2Z"/><path fill="#1D4ED8" d="M4.8 11.8v5.8c0 1.5 3.2 2.8 7.2 2.8s7.2-1.3 7.2-2.8v-5.8c0 1.5-3.2 2.8-7.2 2.8s-7.2-1.3-7.2-2.8Z"/></svg></span>SQL</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFA000" d="M5.5 17.6 7.8 4.2a.6.6 0 0 1 1.1-.2l2.6 4.9-6 8.7Z"/><path fill="#FFCA28" d="M18.5 17.6 16.5 6.1a.6.6 0 0 0-1-.3L5.5 17.6l6 3.4a1.2 1.2 0 0 0 1.1 0l5.9-3.4Z"/></svg></span>Firebase Firestore</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#A855F7" d="M11.5 2.5 13.6 8.4 19.5 10.5 13.6 12.6 11.5 18.5 9.4 12.6 3.5 10.5 9.4 8.4 11.5 2.5Z"/></svg></span>Generative AI</span>
+                <span class="marquee-pill"><span class="chip-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FB923C" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5v-7Z"/></svg></span>NLP</span>
+              </div>
+            </div>
           </div>
-
-          <ul class="skill-list" data-reveal data-reveal-delay="0.06">
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="python">Python</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button"
-                data-skill="javascript">JavaScript</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="html">HTML</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="css">CSS</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="cpp">C++</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="react">React</button></li>
-          </ul>
-
-          <ul class="skill-list" data-reveal data-reveal-delay="0.12">
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="rest">REST APIs</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="rag">RAG</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="sql">SQL</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="firebase">Firebase
-                Firestore</button></li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="genai">Generative AI</button>
-            </li>
-            <li class="skill-row"><button class="skill-row-btn" type="button" data-skill="nlp">NLP</button></li>
-          </ul>
         </div>
       </div>
     </section>
