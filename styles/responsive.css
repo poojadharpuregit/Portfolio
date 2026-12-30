@@ -109,6 +109,29 @@
 }
 
 @media (max-width: 640px) {
+  body:after {
+    animation: none;
+    opacity: 0.1;
+  }
+
+  .wipe {
+    padding: 0 20px;
+  }
+
+  .wipe-sig {
+    width: min(230px, 64vw);
+  }
+
+  .wipe-sub {
+    font-size: 0.64rem;
+    letter-spacing: 0.2em;
+  }
+
+  .contact .form-card {
+    backdrop-filter: blur(12px) saturate(1.15);
+    -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  }
+
   .sec {
     padding: clamp(50px, 12vw, 72px) 0;
   }

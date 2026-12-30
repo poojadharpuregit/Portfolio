@@ -43,11 +43,71 @@
       pointer-events: none;
     }
 
-    .wipe span {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 300;
-      font-size: clamp(2rem, 6vw, 4rem);
+    .wipe-mark {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+    }
+
+    .wipe-sig {
+      width: min(320px, 72vw);
       color: #2A1E17;
+      overflow: visible;
+    }
+
+    .wipe-sig path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: wipeDraw 1.15s cubic-bezier(.5, 0, .2, 1) 0.08s forwards;
+    }
+
+    .wipe-sig path:last-child {
+      animation-duration: 0.2s;
+      animation-delay: 0.72s;
+    }
+
+    .wipe-sub {
+      font-family: 'Manrope', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #2A1E17;
+      opacity: 0;
+      animation: wipeSub 0.6s ease-out 0.35s forwards;
+    }
+
+    @keyframes wipeDraw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes wipeSub {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 0.65;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wipe {
+        padding: 0 20px;
+      }
+
+      .wipe-sig {
+        width: min(230px, 64vw);
+      }
+
+      .wipe-sub {
+        font-size: 0.64rem;
+        letter-spacing: 0.2em;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -58,16 +118,16 @@
   </style>
 
   <link rel="stylesheet" href="styles/tokens.css" />
-  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/base.css?v=2" />
   <link rel="stylesheet" href="styles/nav-footer.css?v=3" />
   <link rel="stylesheet" href="styles/hero.css?v=2" />
   <link rel="stylesheet" href="styles/about-speaking.css?v=10" />
   <link rel="stylesheet" href="styles/programs-book.css?v=19" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css?v=4" />
-  <link rel="stylesheet" href="styles/responsive.css?v=15" />
+  <link rel="stylesheet" href="styles/responsive.css?v=16" />
 
-  <script type="module" src="scripts/main.js?v=4"></script>
+  <script type="module" src="scripts/main.js?v=5"></script>
 </head>
 
 <body data-page="home">
@@ -1068,7 +1128,17 @@
     </div>
   </footer>
 
-  <div class="wipe" aria-hidden="true"><span>Pooja Dharpure</span></div>
+  <div class="wipe" aria-hidden="true">
+    <div class="wipe-mark">
+      <svg class="wipe-sig" viewBox="0 0 360 110" fill="none" stroke="currentColor" stroke-width="3.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1"
+          d="M24 88 C 30 62 38 30 44 18 C 64 14 90 22 86 40 C 82 56 50 58 34 55 M110 48 C 102 44 90 50 90 61 C 90 71 102 74 111 67 C 118 61 117 49 110 48 C 122 50 134 52 148 48 C 140 44 128 50 128 61 C 128 71 140 74 149 67 C 156 61 155 49 148 48 C 158 51 168 53 178 48 C 178 66 176 96 164 100 C 152 104 156 84 176 74 C 190 66 202 58 214 52 C 224 46 210 44 202 56 C 194 68 208 74 220 62 C 226 56 226 48 226 58 C 226 68 240 72 266 66 C 296 60 326 60 348 52" />
+        <path pathLength="1" d="M179 31 C 181 29 183 31 181 33" />
+      </svg>
+      <span class="wipe-sub">Pooja Dharpure</span>
+    </div>
+  </div>
 </body>
 
 </html>

@@ -741,8 +741,11 @@ async function boot() {
     HOME_CONFIG.forms.contactSending
   );
 
-  await Promise.race([heroCtrl.ready, new Promise((res) => setTimeout(res, 1100))]);
-  await revealWipe(wipe, 0.05);
+  await Promise.all([
+    Promise.race([heroCtrl.ready, new Promise((res) => setTimeout(res, 1200))]),
+    new Promise((res) => setTimeout(res, 1150)),
+  ]);
+  await revealWipe(wipe, 0.08);
   playHeroIntro(heroEl);
 }
 

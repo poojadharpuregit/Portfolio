@@ -147,13 +147,56 @@ p {
   will-change: transform;
 }
 
-.wipe span {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(2rem, 6vw, 4rem);
-  letter-spacing: -0.02em;
+.wipe-mark {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.wipe-sig {
+  width: min(320px, 72vw);
   color: var(--fg);
-  font-variation-settings: "SOFT" 60;
+  overflow: visible;
+}
+
+.wipe-sig path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wipeDraw 1.15s var(--ease-sig) 0.08s forwards;
+}
+
+.wipe-sig path:last-child {
+  animation-duration: 0.2s;
+  animation-delay: 0.72s;
+}
+
+.wipe-sub {
+  font-family: var(--font-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--fg);
+  opacity: 0;
+  animation: wipeSub 0.6s ease-out 0.35s forwards;
+}
+
+@keyframes wipeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wipeSub {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 0.65;
+    transform: translateY(0);
+  }
 }
 
 /* Typography roles */
