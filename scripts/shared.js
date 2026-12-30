@@ -11,8 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export { gsap, ScrollTrigger };
 
-export const $ = (sel, root = document) => root.querySelector(sel);
-export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+export const $ = (sel, root = document) => (root ? root.querySelector(sel) : null);
+export const $$ = (sel, root = document) => (root ? Array.from(root.querySelectorAll(sel)) : []);
 export const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -426,23 +426,23 @@ export function initReveals(root = document) {
     reveals.forEach((el) => revealObs.observe(el));
   }
 
-  $$('.signature', root).forEach((sig) => {
+  $$('.signature, .exp-art, .exp-timeline', root).forEach((el) => {
     if (prefersReducedMotion()) {
-      sig.classList.add('in');
+      el.classList.add('in');
       return;
     }
-    const sigObs = new IntersectionObserver(
+    const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            sig.classList.add('in');
-            sigObs.disconnect();
+            el.classList.add('in');
+            obs.disconnect();
           }
         });
       },
-      { threshold: 0.6 }
+      { threshold: 0.35 }
     );
-    sigObs.observe(sig);
+    obs.observe(el);
   });
 
   const formatNum = (val) => Math.round(val).toLocaleString('en-GB');

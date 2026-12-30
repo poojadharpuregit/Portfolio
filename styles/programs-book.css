@@ -57,6 +57,42 @@
   margin: 0;
 }
 
+.proj-points {
+  list-style: none;
+  margin: 0.35em 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65em;
+}
+
+.proj-points li {
+  position: relative;
+  padding-left: 1em;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+
+.proj-points li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.proj-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--soft);
+  margin: -0.2em 0 0.2em;
+}
+
 .pfoot {
   display: flex;
   justify-content: space-between;

@@ -32,7 +32,7 @@ function initHero(heroEl) {
   let weightCtrl = null;
   let isPortrait = false;
   let ro = null;
-  let resolveReady = () => {};
+  let resolveReady = () => { };
 
   const controller = {
     ready: new Promise((res) => {
@@ -103,53 +103,58 @@ function initHero(heroEl) {
   const mount = async () => {
     isPortrait = checkPortrait();
     const oldStage = $('canvas.stage', heroEl);
-    const stageCanvas = oldStage.cloneNode(false);
-    oldStage.replaceWith(stageCanvas);
+    let stageCanvas;
+    if (oldStage) {
+      stageCanvas = oldStage.cloneNode(false);
+      oldStage.replaceWith(stageCanvas);
+    } else {
+      stageCanvas = document.createElement('canvas');
+      stageCanvas.className = 'stage';
+      stageCanvas.setAttribute('aria-hidden', 'true');
+      heroEl.prepend(stageCanvas);
+    }
 
-    const oldCutout = $('canvas.cutout', heroEl);
-    const cutoutCanvas = oldCutout.cloneNode(false);
-    oldCutout.replaceWith(cutoutCanvas);
+    $('canvas.cutout', heroEl)?.remove();
 
     stageCanvas.style.opacity = '0';
-    cutoutCanvas.style.opacity = '0';
     heroEl.dataset.mode = isPortrait ? 'portrait' : 'landscape';
 
     const baseLook = { ...LOOKS.warmFilm };
     const stageOpts = isPortrait
       ? {
-          ...baseLook,
-          src: MEDIA.heroMain,
-          zoom: 1.05,
-          focus: [0.68, 0.45],
-          contrast: 1.04,
-          saturation: 0.96,
-          gain: [1.01, 1, 0.97],
-          lift: [0.008, 0.006, 0.004],
-          halation: 0.14,
-          halationColor: '#ffd9a6',
-          grain: 0.06,
-          vignette: 0.28,
-          depth: 0.011,
-          map: { shadow: '#2A1E17', mid: '#B9A981', high: '#F4EEE3', amount: 0.08 },
-          topTint: { color: '#8aa0b0', amount: 0.18, end: 0.42 },
-        }
+        ...baseLook,
+        src: MEDIA.heroMain,
+        zoom: 1.05,
+        focus: [0.68, 0.45],
+        contrast: 1.04,
+        saturation: 0.96,
+        gain: [1.01, 1, 0.97],
+        lift: [0.008, 0.006, 0.004],
+        halation: 0.14,
+        halationColor: '#ffd9a6',
+        grain: 0.06,
+        vignette: 0.28,
+        depth: 0.011,
+        map: { shadow: '#2A1E17', mid: '#B9A981', high: '#F4EEE3', amount: 0.08 },
+        topTint: { color: '#8aa0b0', amount: 0.18, end: 0.42 },
+      }
       : {
-          ...baseLook,
-          src: MEDIA.heroMain,
-          zoom: 1,
-          focus: [0.5, 0.5],
-          contrast: 1.04,
-          saturation: 0.96,
-          gain: [1.01, 1, 0.97],
-          lift: [0.008, 0.006, 0.004],
-          halation: 0.16,
-          halationColor: '#ffd9a6',
-          grain: 0.06,
-          vignette: 0.28,
-          depth: 0.011,
-          map: { shadow: '#2A1E17', mid: '#B9A981', high: '#F4EEE3', amount: 0.08 },
-          topTint: { color: '#8aa0b0', amount: 0.18, end: 0.42 },
-        };
+        ...baseLook,
+        src: MEDIA.heroMain,
+        zoom: 1,
+        focus: [0.5, 0.5],
+        contrast: 1.04,
+        saturation: 0.96,
+        gain: [1.01, 1, 0.97],
+        lift: [0.008, 0.006, 0.004],
+        halation: 0.16,
+        halationColor: '#ffd9a6',
+        grain: 0.06,
+        vignette: 0.28,
+        depth: 0.011,
+        map: { shadow: '#2A1E17', mid: '#B9A981', high: '#F4EEE3', amount: 0.08 },
+        topTint: { color: '#8aa0b0', amount: 0.18, end: 0.42 },
+      };
 
     stage = await createStage(stageCanvas, {
       ...stageOpts,
@@ -166,7 +171,6 @@ function initHero(heroEl) {
 
     controller.matteOn = false;
     heroEl.classList.add('no-matte');
-    cutoutCanvas.remove();
     heroEl.style.backgroundImage = '';
 
     const nameEl = $('.name', heroEl);
@@ -391,6 +395,7 @@ const formatTime = (sec) =>
 
 /** Interactive podcast waveform player with keyboard & pointer scrub + speed control. */
 function initPlayer(section) {
+  if (!section) return;
   const player = $('[data-player]', section);
   if (!player) return;
 

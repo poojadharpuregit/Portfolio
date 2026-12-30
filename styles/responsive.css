@@ -6,10 +6,12 @@
   .pgrid,
   .topics,
   .steps,
-  .formats {
+  .formats,
+  .skills-grid {
     grid-template-columns: 1fr 1fr;
   }
 
+  .exp-edu-grid,
   .principles {
     grid-template-columns: 1fr;
   }
@@ -78,7 +80,8 @@
   .stats,
   .outcomes,
   .two,
-  .inline-form {
+  .inline-form,
+  .skills-grid {
     grid-template-columns: 1fr;
   }
 
@@ -185,5 +188,18 @@
 
   .menu a span {
     transition: none;
+  }
+
+  .exp-art path,
+  .exp-art .exp-node,
+  .exp-timeline:before {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .exp-art .exp-orbit {
+    animation: none;
   }
 }

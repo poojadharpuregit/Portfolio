@@ -61,11 +61,11 @@
   <link rel="stylesheet" href="styles/base.css" />
   <link rel="stylesheet" href="styles/nav-footer.css" />
   <link rel="stylesheet" href="styles/hero.css" />
-  <link rel="stylesheet" href="styles/about-speaking.css" />
-  <link rel="stylesheet" href="styles/programs-book.css" />
+  <link rel="stylesheet" href="styles/about-speaking.css?v=3" />
+  <link rel="stylesheet" href="styles/programs-book.css?v=2" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css" />
-  <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="styles/responsive.css?v=3" />
 
   <script type="module" src="scripts/main.js"></script>
 </head>
@@ -78,24 +78,24 @@
     <nav aria-label="Primary">
       <ul>
         <li><a href="index.html#about">About</a></li>
-        <li><a href="speaking.html">Speaking</a></li>
-        <li><a href="coaching.html">Programs</a></li>
-        <li><a href="index.html#book">The book</a></li>
-        <li><a href="index.html#podcast">Podcast</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="pill solid nav-cta" href="coaching.html#apply">Work with me</a>
+    <a class="pill solid nav-cta" href="index.html#contact">Get in touch</a>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"
       aria-controls="menu"><span></span><span></span></button>
   </header>
 
   <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Site navigation">
     <a href="index.html#about" style="--i:0"><span>About</span></a>
-    <a href="speaking.html" style="--i:1"><span>Speaking</span></a>
-    <a href="coaching.html" style="--i:2"><span>Programs</span></a>
-    <a href="index.html#book" style="--i:3"><span>The book</span></a>
-    <a href="index.html#podcast" style="--i:4"><span>Podcast</span></a>
-    <a href="coaching.html#apply" style="--i:5"><span>Work with me</span></a>
+    <a href="index.html#experience" style="--i:1"><span>Experience</span></a>
+    <a href="index.html#skills" style="--i:2"><span>Skills</span></a>
+    <a href="index.html#projects" style="--i:3"><span>Projects</span></a>
+    <a href="index.html#contact" style="--i:4"><span>Get in touch</span></a>
+    <a href="assests/PoojaResume.pdf" target="_blank" rel="noopener noreferrer" style="--i:5"><span>Resume</span></a>
     <p class="menu-foot">hello@poojadharpure.example</p>
   </div>
 
@@ -166,372 +166,220 @@
       </div>
     </section>
 
-    <section class="sec speak dark" id="speaking">
-      <div class="container speak-head">
-        <div>
-          <p class="eyebrow" data-reveal>Speaking</p>
-          <h2 class="h2" data-lines>Rooms that stay <em>quiet</em> on purpose.</h2>
-        </div>
-        <div class="speak-side">
-          <p class="lede" data-reveal>Keynotes for leadership summits, boards and offsites. Drag the strip, or move
-            through the section and the rooms follow you.</p>
-          <p class="hint" data-reveal><span aria-hidden="true">&#8596;</span> Drag to scrub</p>
-        </div>
-      </div>
-
-      <div class="strip" data-strip tabindex="0" role="region" aria-label="Talk photographs, drag or use arrow keys">
-        <div class="strip-track">
-          <figure class="scard" style="--h:1">
-            <figure class="photo" style="aspect-ratio:5/6;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg"
-                  alt="Lagos Leadership Summit" width="800" height="960" loading="lazy" decoding="async"
-                  style="object-position:70% 40%;" /></div>
-            </figure>
-            <figcaption><b>Lagos Leadership Summit</b><span>2,400 seats</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:0.82">
-            <figure class="photo" style="aspect-ratio:1/1.12;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg"
-                  alt="Barn workshop, Suffolk" width="800" height="896" loading="lazy" decoding="async"
-                  style="object-position:58% 40%;" /></div>
-            </figure>
-            <figcaption><b>Barn workshop, Suffolk</b><span>Twelve leaders, two days</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:1">
-            <figure class="photo" style="aspect-ratio:4/5;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/podcast.jpg"
-                  alt="The Quiet Authority, live" width="800" height="1000" loading="lazy" decoding="async"
-                  style="object-position:60% 30%;" /></div>
-            </figure>
-            <figcaption><b>The Quiet Authority, live</b><span>Recorded for 40,000 listeners</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:0.9">
-            <figure class="photo" style="aspect-ratio:5/6;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg"
-                  alt="Open hand, open question" width="800" height="960" loading="lazy" decoding="async"
-                  style="object-position:78% 36%;transform:scale(1.9);transform-origin:78% 36%;" /></div>
-            </figure>
-            <figcaption><b>Open hand, open question</b><span>Hospital leaders conference</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:1">
-            <figure class="photo" style="aspect-ratio:1/1.12;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/meadow-standing.jpg"
-                  alt="Field retreat, Norfolk" width="800" height="896" loading="lazy" decoding="async"
-                  style="object-position:82% 30%;transform:scale(1.15);transform-origin:82% 30%;" /></div>
-            </figure>
-            <figcaption><b>Field retreat, Norfolk</b><span>Fourteen founders, no slides</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:0.78">
-            <figure class="photo" style="aspect-ratio:4/5;">
-              <div class="ph-in"><img src="assests/potrait.webp" alt="Fireside with the board" width="800" height="1000"
-                  loading="lazy" decoding="async" style="object-position:50% 28%;" /></div>
-            </figure>
-            <figcaption><b>Fireside with the board</b><span>Private, 90 minutes</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:0.94">
-            <figure class="photo" style="aspect-ratio:5/6;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg"
-                  alt="Standing at the far end" width="800" height="960" loading="lazy" decoding="async"
-                  style="object-position:62% 28%;transform:scale(1.7);transform-origin:62% 28%;" /></div>
-            </figure>
-            <figcaption><b>Standing at the far end</b><span>Where she usually stands</span></figcaption>
-          </figure>
-          <figure class="scard" style="--h:0.86">
-            <figure class="photo" style="aspect-ratio:1/1.12;">
-              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/contact-dusk.jpg"
-                  alt="Walk-and-talk, Cotswolds" width="800" height="896" loading="lazy" decoding="async"
-                  style="object-position:50% 60%;transform:scale(1.1);transform-origin:50% 60%;" /></div>
-            </figure>
-            <figcaption><b>Walk-and-talk, Cotswolds</b><span>Coaching on foot</span></figcaption>
-          </figure>
-        </div>
-      </div>
+    <section class="sec dark exp-sec" id="experience">
+      <svg class="exp-art" viewBox="0 0 900 420" aria-hidden="true" fill="none" stroke="currentColor"
+        stroke-width="0.9">
+        <path pathLength="1" d="M 40 360 Q 260 110 520 230 T 860 70" />
+        <path pathLength="1" d="M 110 400 Q 340 200 590 290 T 880 150" />
+        <circle class="exp-node" cx="246" cy="200" r="4" />
+        <circle class="exp-node" cx="520" cy="230" r="5" />
+        <circle class="exp-node" cx="735" cy="148" r="3.5" />
+        <circle class="exp-orbit" cx="735" cy="148" r="36" />
+        <circle class="exp-orbit" cx="735" cy="148" r="68" />
+      </svg>
 
       <div class="container">
-        <div class="strip-progress" aria-hidden="true"><i></i></div>
-      </div>
+        <div class="exp-edu-grid">
+          <div class="exp-col">
+            <p class="eyebrow" data-reveal>Experience</p>
+            <div class="col-heading">
+              <h2 class="h2" data-lines>Experience</h2>
+              <svg class="col-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
+                stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 12 L6 16 L11 20" />
+                <path d="M21 12 L26 16 L21 20" />
+                <path d="M18 9 L14 23" />
+              </svg>
+            </div>
+            <p class="lede" data-reveal>Hands-on full-stack internships alongside continuous engineering self-study.</p>
 
-      <div class="container">
-        <ul class="topics">
-          <li class="topic" data-reveal data-reveal-delay="0">
-            <span class="tn">01</span>
-            <h3>The Quiet Authority</h3>
-            <span class="tl">45 min keynote</span>
-            <p>Why the leaders people trust speak last, decide early and never raise their voice to win. Built on the
-              book.</p>
-          </li>
-          <li class="topic" data-reveal data-reveal-delay="0.07">
-            <span class="tn">02</span>
-            <h3>Decide Clearer</h3>
-            <span class="tl">60 min keynote + Q&amp;A</span>
-            <p>A working session on judgment under pressure: the one-breath decision, the named cost, the undo plan.</p>
-          </li>
-          <li class="topic" data-reveal data-reveal-delay="0.14">
-            <span class="tn">03</span>
-            <h3>Hold the Room</h3>
-            <span class="tl">90 min fireside</span>
-            <p>Leading a team through a reorganisation, a crisis or a long Tuesday. Honest, specific, a little funny.
-            </p>
-          </li>
-        </ul>
-        <a class="pill gold" href="speaking.html#enquire" data-reveal>Book Pooja to speak <span class="arrow"
-            aria-hidden="true">&#8594;</span></a>
+            <ul class="exp-timeline">
+              <li class="exp-item" data-reveal data-reveal-delay="0">
+                <span class="exp-dot" aria-hidden="true"></span>
+                <div class="exp-card-body">
+                  <div class="exp-head-row">
+                    <span class="tn">01</span>
+                    <span class="tl">Sep 2026 – Oct 2026</span>
+                  </div>
+                  <h3>Vertex Lab, Nagpur</h3>
+                  <p class="exp-meta">Full Stack Intern</p>
+                </div>
+                <svg class="exp-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M8 20h8M12 18v2" />
+                  <path d="M9 10l-2 1.5L9 13M15 10l2 1.5L15 13" />
+                </svg>
+              </li>
+
+              <li class="exp-item" data-reveal data-reveal-delay="0.1">
+                <span class="exp-dot" aria-hidden="true"></span>
+                <div class="exp-card-body">
+                  <div class="exp-head-row">
+                    <span class="tn">02</span>
+                    <span class="tl">Jan 2025 – Jun 2025</span>
+                  </div>
+                  <h3>RB Tech Services, Nagpur</h3>
+                  <p class="exp-meta">Full Stack Intern</p>
+                </div>
+                <svg class="exp-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 7h16M4 12h16M4 17h10" />
+                  <circle cx="18" cy="17" r="2.5" />
+                </svg>
+              </li>
+            </ul>
+          </div>
+
+          <div class="edu-col">
+            <p class="eyebrow" data-reveal>Education</p>
+            <div class="col-heading">
+              <h2 class="h2" data-lines>Education</h2>
+              <svg class="col-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor"
+                stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 13 L16 7 L28 13 L16 19 Z" />
+                <path d="M9 16 v6 c0 2.2 3.1 4 7 4 s7-1.8 7-4 v-6" />
+                <path d="M26 14 v8" />
+              </svg>
+            </div>
+
+            <div class="edu-block" data-reveal data-reveal-delay="0.12">
+              <div class="edu-title-row">
+                <h3>BTech CSE | Cummins College of Engineering for Women, Nagpur</h3>
+                <span class="edu-status"><i class="status-pulse" aria-hidden="true"></i>Running</span>
+              </div>
+              <p class="edu-years">2025 – 2028</p>
+              <p class="edu-desc">Pursuing Bachelor of Technology in Computer Science and Engineering. Active Technical
+                member of BlockChain RBU Chapter.</p>
+
+              <div class="edu-badge-row">
+                <!-- <svg class="edu-chain-svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                  stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 4v10l-7 4-7-4V7l7-4z" />
+                  <path d="M12 12l7-5M12 12v9M12 12L5 7" />
+                </svg> -->
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="sec programs" id="programs">
+    <section class="sec" id="skills">
       <div class="container">
         <div class="sec-head">
           <div>
-            <p class="eyebrow" data-reveal>Programs</p>
-            <h2 class="h2" data-lines>Three ways to <em>work</em> with me.</h2>
+            <p class="eyebrow" data-reveal>Skills</p>
+            <h2 class="h2" data-lines>Tools I reach for <em>daily</em>.</h2>
           </div>
-          <p class="lede" data-reveal>Each one ends with something you can do on Monday morning.</p>
+          <p class="lede" data-reveal>Languages, frameworks, databases, and applied AI systems across the stack.</p>
+        </div>
+
+        <ul class="skills-grid">
+          <li class="skill-card" data-reveal data-reveal-delay="0"><span class="pn">01</span><b>Python</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.03"><span class="pn">02</span><b>JavaScript</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.06"><span class="pn">03</span><b>HTML</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.09"><span class="pn">04</span><b>CSS</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.12"><span class="pn">05</span><b>C++</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.15"><span class="pn">06</span><b>React</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.18"><span class="pn">07</span><b>REST APIs</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.21"><span class="pn">08</span><b>RAG</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.24"><span class="pn">09</span><b>SQL</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.27"><span class="pn">10</span><b>Firebase
+              Firestore</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.3"><span class="pn">11</span><b>Generative AI</b></li>
+          <li class="skill-card" data-reveal data-reveal-delay="0.33"><span class="pn">12</span><b>NLP</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec projects" id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow" data-reveal>Projects</p>
+            <h2 class="h2" data-lines>Selected <em>engineering</em> work.</h2>
+          </div>
+          <p class="lede" data-reveal>Full-stack applications built with React, FastAPI, Flask, and generative AI.</p>
         </div>
 
         <div class="pgrid">
           <article class="pcard" data-reveal data-reveal-delay="0">
-            <a href="coaching.html#intensive" aria-label="The Quiet Authority Intensive">
-              <figure class="photo" data-par style="aspect-ratio:1/1.08;">
-                <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/hands-notebook.jpg"
-                    alt="Hands writing in a decision journal" width="800" height="864" loading="lazy" decoding="async"
-                    style="object-position:50% 50%;" /></div>
-              </figure>
-              <div class="pbody">
-                <span class="eyebrow">Group · six weeks</span>
-                <h3>The Quiet Authority Intensive</h3>
-                <p>A cohort of twelve leaders, six live sessions, one decision journal. Built for people stepping into a
-                  bigger seat.</p>
-                <div class="pfoot"><b>From £2,400</b><span class="more">Details <i aria-hidden="true">&#8594;</i></span>
-                </div>
+            <figure class="photo" data-par style="aspect-ratio:1/1.08;">
+              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/hands-notebook.jpg"
+                  alt="Aivoa PharmaTech complaint management system" width="800" height="864" loading="lazy"
+                  decoding="async" style="object-position:50% 50%;" /></div>
+            </figure>
+            <div class="pbody">
+              <span class="eyebrow">PharmaTech · Generative AI · Workflow Automation</span>
+              <h3>Aivoa</h3>
+              <ul class="proj-points">
+                <li>Developed a full-stack AI-powered Customer Complaint Management System using React, TypeScript,
+                  Python, FastAPI, and PostgreSQL for pharmaceutical complaint processing and data persistence.</li>
+                <li>Implemented NLP-based complaint processing using LangGraph, LangChain, and Groq for automated text
+                  extraction, entity recognition, summarization, classification, and response generation.</li>
+                <li>Implemented RESTful APIs, database management, and automated complaint-handling workflows to support
+                  data consistency, accessibility, and regulatory compliance.</li>
+              </ul>
+              <div class="pfoot">
+                <b>React · FastAPI</b>
+                <a class="more" href="https://github.com/" target="_blank" rel="noopener noreferrer">Repo link <i
+                    aria-hidden="true">&#8594;</i></a>
               </div>
-            </a>
+            </div>
           </article>
 
           <article class="pcard" data-reveal data-reveal-delay="0.1">
-            <a href="coaching.html#one-to-one" aria-label="Decision Clarity, one-to-one">
-              <figure class="photo" data-par style="aspect-ratio:1/1.08;">
-                <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/podcast.jpg"
-                    alt="Pooja in conversation during a private coaching session" width="800" height="864"
-                    loading="lazy" decoding="async" style="object-position:62% 40%;" /></div>
-              </figure>
-              <div class="pbody">
-                <span class="eyebrow">Private · six months</span>
-                <h3>Decision Clarity, one-to-one</h3>
-                <p>Two calls a month and a message line for the hard days. For founders, executives and anyone carrying
-                  a lot.</p>
-                <div class="pfoot"><b>From £9,500</b><span class="more">Details <i aria-hidden="true">&#8594;</i></span>
-                </div>
+            <figure class="photo" data-par style="aspect-ratio:1/1.08;">
+              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/meadow-standing.jpg"
+                  alt="Jeevan LakeWatch environmental monitoring platform" width="800" height="864" loading="lazy"
+                  decoding="async" style="object-position:62% 35%;" /></div>
+            </figure>
+            <div class="pbody">
+              <span class="eyebrow">Environmental Tech · Geolocation · Full Stack Development</span>
+              <h3>Jeevan LakeWatch</h3>
+              <ul class="proj-points">
+                <li>Developed a full-stack lake issue reporting platform using Flask, JavaScript, Firebase
+                  Authentication, and Cloud Firestore for user management and environmental report tracking.</li>
+                <li>Implemented geolocation-based lake verification using the Haversine formula, enforcing a 100-meter
+                  proximity threshold to validate report submissions.</li>
+                <li>Integrated webcam capture, image uploads, and RESTful APIs to collect photographic evidence and
+                  location metadata, with planned SAM-based image segmentation for automated aquatic plant coverage
+                  analysis.</li>
+              </ul>
+              <div class="pfoot">
+                <b>Flask · Firebase</b>
+                <a class="more" href="https://github.com/" target="_blank" rel="noopener noreferrer">Repo link <i
+                    aria-hidden="true">&#8594;</i></a>
               </div>
-            </a>
+            </div>
           </article>
 
           <article class="pcard" data-reveal data-reveal-delay="0.2">
-            <a href="coaching.html#offsite" aria-label="The Team Offsite">
-              <figure class="photo" data-par style="aspect-ratio:1/1.08;">
-                <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg"
-                    alt="Pooja leading a team offsite around a long wooden table" width="800" height="864"
-                    loading="lazy" decoding="async" style="object-position:58% 40%;" /></div>
-              </figure>
-              <div class="pbody">
-                <span class="eyebrow">Team · one or two days</span>
-                <h3>The Team Offsite</h3>
-                <p>Pooja comes to you. A day to say the unsaid, agree how you decide, and leave with three written
-                  rules.</p>
-                <div class="pfoot"><b>From £14,000</b><span class="more">Details <i
-                      aria-hidden="true">&#8594;</i></span></div>
-              </div>
-            </a>
-          </article>
-        </div>
-
-        <a class="textlink big" href="coaching.html" data-reveal>See every program <span
-            aria-hidden="true">&#8594;</span></a>
-      </div>
-    </section>
-
-    <section class="sec book" id="book">
-      <div class="book-bg" aria-hidden="true"></div>
-      <div class="container book-grid">
-        <div class="book-stage" data-book-stage>
-          <div class="book-shadow" aria-hidden="true"></div>
-          <div class="book-rig" data-book-rig>
-            <div class="book3d" role="img" aria-label="The Quiet Authority by Pooja Dharpure, hardcover">
-              <div class="bk bk-back"></div>
-              <div class="bk bk-pages-r"></div>
-              <div class="bk bk-pages-t"></div>
-              <div class="bk bk-pages-b"></div>
-              <div class="bk bk-spine"><span>The Quiet Authority</span><i>Pooja Dharpure</i></div>
-              <div class="bk bk-front">
-                <div class="cloth"></div>
-                <div class="hinge"></div>
-                <div class="cover-type">
-                  <span class="ck">A book on</span>
-                  <svg class="ear" viewBox="0 0 40 90" aria-hidden="true" fill="none" stroke="currentColor"
-                    stroke-width="1.4" stroke-linecap="round">
-                    <path d="M20 88 V10" />
-                    <path
-                      d="M20 20 C12 18 9 12 9 6 C16 8 20 12 20 20 Z M20 20 C28 18 31 12 31 6 C24 8 20 12 20 20 Z M20 34 C12 32 9 26 9 20 C16 22 20 26 20 34 Z M20 34 C28 32 31 26 31 20 C24 22 20 26 20 34 Z M20 48 C12 46 9 40 9 34 C16 36 20 40 20 48 Z M20 48 C28 46 31 40 31 34 C24 36 20 40 20 48 Z" />
-                  </svg>
-                  <span class="ct">The Quiet Authority</span>
-                  <span class="cs">on leading without the noise</span>
-                  <span class="ca">Pooja Dharpure</span>
-                </div>
-                <div class="gloss"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="book-copy">
-          <p class="eyebrow" data-reveal>The book</p>
-          <h2 class="h2" data-lines>The Quiet Authority</h2>
-          <p class="lede" data-reveal>Why the leaders people follow speak last, decide early and never need the loudest
-            voice in the room.</p>
-          <blockquote class="pull" data-reveal>
-            <p>“The most useful leadership book I have read in a decade, and the shortest.”</p>
-            <cite>Priya Raman, founder, Kite &amp; Co.</cite>
-          </blockquote>
-          <ul class="facts" data-reveal>
-            <li>240 pages</li>
-            <li>Hardcover, cloth-bound</li>
-            <li>In four languages</li>
-          </ul>
-          <div class="book-cta" data-reveal>
-            <button class="pill solid" type="button" data-dialog-open="book-dialog" aria-label="Order the book">Order
-              the book <span class="arrow" aria-hidden="true">&#8599;</span></button>
-          </div>
-          <div class="chapter" data-reveal>
-            <h3 class="chapter-title">Read chapter one, free.</h3>
-            <form class="inline-form" novalidate id="chapter-form" aria-label="Read chapter one, free.">
-              <div class="field">
-                <label for="ch-email">Email address</label>
-                <input id="ch-email" name="email" type="email" autocomplete="email" placeholder="you@company.com"
-                  required />
-                <p class="err" role="alert"></p>
-              </div>
-              <button class="pill solid" type="submit">Read chapter one</button>
-            </form>
-            <p class="form-ok" tabindex="-1" role="status" aria-live="polite" hidden>Chapter one is on its way. Check
-              your inbox in a minute or two.</p>
-            <p class="small">One email now, the chapter in your inbox, and a note from Pooja each month. Unsubscribe
-              whenever.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec quotes" aria-roledescription="carousel" aria-label="Testimonials">
-      <canvas class="qbg" aria-hidden="true"></canvas>
-      <div class="qveil" aria-hidden="true"></div>
-      <div class="container qwrap">
-        <p class="eyebrow">Kind words</p>
-        <h2 class="sr-only">Kind words from clients and event organisers</h2>
-        <svg class="qmark" viewBox="0 0 80 64" aria-hidden="true">
-          <path fill="currentColor"
-            d="M0 64V36C0 14 12 2 34 0v12C24 14 20 20 20 28h14v36H0Zm46 0V36C46 14 58 2 80 0v12C70 14 66 20 66 28h14v36H46Z" />
-        </svg>
-        <div class="qstack" aria-live="polite">
-          <figure class="quote" data-q="0">
-            <blockquote>
-              <p class="qtext display">Pooja does not give you a framework to hide behind. She gives you back your own
-                judgment, then makes you use it.</p>
-            </blockquote>
-            <figcaption><b>Mariam Qureshi</b><span>COO, Northlight Health</span></figcaption>
-          </figure>
-          <figure class="quote" data-q="1" aria-hidden="true">
-            <blockquote>
-              <p class="qtext display">Our weekly leadership meeting went from ninety minutes to forty, and the
-                decisions finally stuck.</p>
-            </blockquote>
-            <figcaption><b>Tomas Brandt</b><span>CEO, Fieldwork Logistics</span></figcaption>
-          </figure>
-          <figure class="quote" data-q="2" aria-hidden="true">
-            <blockquote>
-              <p class="qtext display">Hers was the only keynote where the room went silent for the right reasons.</p>
-            </blockquote>
-            <figcaption><b>Helen Adeyemi</b><span>Programme director, Lagos Leadership Summit</span></figcaption>
-          </figure>
-          <figure class="quote" data-q="3" aria-hidden="true">
-            <blockquote>
-              <p class="qtext display">I came for the coaching and left having changed how I walk into a room.</p>
-            </blockquote>
-            <figcaption><b>Dr. Samir Patel</b><span>Medical director</span></figcaption>
-          </figure>
-        </div>
-        <div class="qctl">
-          <div class="qdots">
-            <button class="qdot" type="button" data-dot="0" aria-label="Quote 1" aria-current="true"></button>
-            <button class="qdot" type="button" data-dot="1" aria-label="Quote 2"></button>
-            <button class="qdot" type="button" data-dot="2" aria-label="Quote 3"></button>
-            <button class="qdot" type="button" data-dot="3" aria-label="Quote 4"></button>
-          </div>
-          <div class="qarrows">
-            <button class="qarrow" type="button" data-dir="-1" aria-label="Previous quote">&#8592;</button>
-            <button class="qarrow" type="button" data-dir="1" aria-label="Next quote">&#8594;</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec podcast" id="podcast">
-      <div class="container">
-        <div class="pod-grid">
-          <div class="pod-art" data-reveal>
-            <figure class="photo" data-par style="aspect-ratio:1">
-              <div class="ph-in">
-                <img src="https://www.draftly.space/preset-sites/ada-okafor/media/podcast.jpg"
-                  alt="Pooja laughing into a vintage studio microphone" width="900" height="900" loading="lazy"
-                  decoding="async" style="object-position:62% 40%" />
-              </div>
+            <figure class="photo" data-par style="aspect-ratio:1/1.08;">
+              <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg"
+                  alt="SmartChef AI recipe generator" width="800" height="864" loading="lazy" decoding="async"
+                  style="object-position:58% 40%;" /></div>
             </figure>
-            <div class="pod-badge" aria-hidden="true"><span>New episode</span><b>Ep. 48</b></div>
-          </div>
-
-          <div class="pod-body">
-            <p class="eyebrow" data-reveal>Podcast</p>
-            <h2 class="h2" data-lines>Small talk for <em>large</em> decisions.</h2>
-            <p class="lede" data-reveal>Forty minutes, once a fortnight. Pooja and one guest on the call they almost did
-              not make.</p>
-
-            <div class="player" data-player data-reveal data-length="2412" role="group" aria-label="Podcast player">
-              <div class="player-top">
-                <button class="play" type="button" aria-label="Play episode" aria-pressed="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path class="ic-play" d="M8 5v14l11-7z" />
-                    <path class="ic-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" />
-                  </svg>
-                </button>
-                <div class="player-meta">
-                  <b>Ep. 48 · The meeting after the meeting</b>
-                  <span>with Dr. Funmi Adebayo, surgeon and trustee</span>
-                </div>
-                <button class="speed" type="button" aria-label="Playback speed">1×</button>
-              </div>
-              <div class="wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100"
-                aria-valuenow="18"></div>
-              <div class="player-time">
-                <span class="t-cur">7:14</span>
-                <span class="t-len">40:12</span>
+            <div class="pbody">
+              <span class="eyebrow">AI · Python · React · FastAPI</span>
+              <h3>SmartChef</h3>
+              <p class="proj-sub">AI-Based Smart Recipe Generator</p>
+              <ul class="proj-points">
+                <li><strong>AI-powered recipe generation:</strong> Generates personalized recipes based on available
+                  ingredients, dietary preferences, and user requirements.</li>
+                <li><strong>Intelligent recommendations:</strong> Suggests suitable dishes with ingredient lists,
+                  step-by-step cooking instructions, and customized meal ideas.</li>
+                <li><strong>Full-stack integration:</strong> Connects frontend interfaces with backend APIs and
+                  AI-driven recipe generation for a seamless user experience.</li>
+              </ul>
+              <div class="pfoot">
+                <b>Python · FastAPI</b>
+                <a class="more" href="https://github.com/" target="_blank" rel="noopener noreferrer">Repo link <i
+                    aria-hidden="true">&#8594;</i></a>
               </div>
             </div>
-
-            <ul class="eps" data-reveal>
-              <li><span class="ep-no">Ep. 47</span><span class="ep-t">What the quiet one in the room knows</span><span
-                  class="ep-l">38 min</span></li>
-              <li><span class="ep-no">Ep. 46</span><span class="ep-t">Saying no without the speech</span><span
-                  class="ep-l">42 min</span></li>
-              <li><span class="ep-no">Ep. 45</span><span class="ep-t">A board that argues well</span><span
-                  class="ep-l">51 min</span></li>
-            </ul>
-
-            <div class="pod-links" data-reveal>
-              <button type="button" data-dialog-open="podcast-dialog" data-platform="Apple Podcasts">Apple
-                Podcasts</button>
-              <button type="button" data-dialog-open="podcast-dialog" data-platform="Spotify">Spotify</button>
-              <button type="button" data-dialog-open="podcast-dialog" data-platform="RSS">RSS</button>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -547,20 +395,19 @@
       </div>
       <div class="container contact-grid">
         <div class="contact-copy">
-          <p class="eyebrow" data-reveal>Contact</p>
+          <p class="eyebrow" data-reveal>Get in touch</p>
           <h2 class="h1" data-lines>Let us talk.<br><em>Quietly.</em></h2>
-          <p class="lede" data-reveal>Tell me what you are carrying and where it needs to land. I reply to every enquiry
-            personally, usually within two working days.</p>
+          <p class="lede" data-reveal>Have a project, internship, or engineering idea in mind? Send a note — I reply
+            personally.</p>
         </div>
         <div class="card form-card" data-reveal>
           <form id="contact-form" novalidate aria-label="Contact Pooja">
             <div class="field">
-              <label for="c-topic">I am enquiring about</label>
+              <label for="c-topic">I am reaching out about</label>
               <select id="c-topic" name="topic">
-                <option>A keynote or workshop</option>
-                <option>One-to-one coaching</option>
-                <option>The Intensive</option>
-                <option>A team offsite</option>
+                <option>Full-stack development</option>
+                <option>AI / NLP collaboration</option>
+                <option>Internship or engineering role</option>
                 <option>Something else</option>
               </select>
               <p class="err" role="alert"></p>
@@ -578,7 +425,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="c-msg">What are you hoping to change?</label>
+              <label for="c-msg">Your message</label>
               <textarea id="c-msg" name="message" rows="4" required></textarea>
               <p class="err" role="alert"></p>
             </div>
@@ -586,8 +433,19 @@
                 aria-hidden="true">&#8594;</span></button>
           </form>
           <p class="form-ok" tabindex="-1" role="status" aria-live="polite" hidden>Thank you. Pooja reads every note
-            herself and will reply within two working days.</p>
+            herself and will reply soon.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="thankyou" id="thankyou" aria-label="Thank you">
+      <div class="container thankyou-wrap">
+        <div>
+          <p class="eyebrow" data-reveal>Thank you</p>
+          <h2 class="h2" data-lines>Thank you for <em>visiting</em>.</h2>
+        </div>
+        <p class="lede" data-reveal>Always glad to connect over full-stack systems, practical AI, and thoughtful digital
+          products.</p>
       </div>
     </section>
   </main>
@@ -596,7 +454,7 @@
     <div class="container">
       <div class="footer-top">
         <div>
-          <p class="footer-line display">Lead quieter. Decide clearer.</p>
+          <p class="footer-line display">Build thoughtfully. Create <em>intelligently.</em></p>
           <svg class="signature" viewBox="0 0 360 110" role="img" aria-label="Pooja Dharpure, signature" fill="none"
             stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
             <path pathLength="1"
@@ -605,82 +463,39 @@
         </div>
         <div class="fcols">
           <div class="fcol">
-            <h3 class="eyebrow">Work</h3>
+            <h3 class="eyebrow">Portfolio</h3>
             <ul>
-              <li><a href="speaking.html">Speaking</a></li>
-              <li><a href="coaching.html">Coaching programs</a></li>
-              <li><a href="coaching.html#offsite">Team offsites</a></li>
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="index.html#experience">Experience &amp; Education</a></li>
+              <li><a href="index.html#skills">Skills</a></li>
+              <li><a href="index.html#projects">Projects</a></li>
             </ul>
           </div>
           <div class="fcol">
-            <h3 class="eyebrow">Read &amp; listen</h3>
+            <h3 class="eyebrow">Communicate</h3>
             <ul>
-              <li><a href="index.html#book">The Quiet Authority</a></li>
-              <li><a href="index.html#podcast">The podcast</a></li>
-              <li><a href="index.html#book">Newsletter</a></li>
+              <li><a href="mailto:hello@poojadharpure.example">Email</a></li>
+              <li><a href="index.html#contact">Get in touch</a></li>
+              <li><a href="assests/PoojaResume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
             </ul>
           </div>
           <div class="fcol">
             <h3 class="eyebrow">Elsewhere</h3>
             <ul>
+              <li><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-              <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+              <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer">X / Twitter</a></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="footer-bot">
         <span>&copy; 2026 Pooja Dharpure</span>
-        <span>London · Lagos · everywhere there is a room</span>
-        <span>Photography by the Dharpure studio.</span>
+        <span>Nagpur, India</span>
+        <span>Full Stack Developer · AI Enthusiast</span>
       </div>
     </div>
   </footer>
-
-  <!-- Accessible Book Editions Dialog -->
-  <div class="dialog-backdrop" id="book-dialog" role="dialog" aria-modal="true" aria-labelledby="book-dialog-title"
-    hidden>
-    <div class="dialog-panel">
-      <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog">&times;</button>
-      <p class="eyebrow">The Quiet Authority</p>
-      <h3 id="book-dialog-title">Editions &amp; bulk orders</h3>
-      <p class="lede">240 pages, cloth-bound hardcover. Available through independent bookshops and direct for teams and
-        conference seats.</p>
-      <ul class="dialog-list">
-        <li><span>Cloth-bound hardcover</span><b>£22</b></li>
-        <li><span>Audio (read by Pooja)</span><b>5h 40m</b></li>
-        <li><span>Translations</span><b>French, German, Japanese, Yoruba</b></li>
-      </ul>
-      <div class="dialog-actions">
-        <a class="pill solid" href="index.html#contact" data-dialog-close>Enquire for signed copies <span class="arrow"
-            aria-hidden="true">&#8594;</span></a>
-        <button class="pill ghost" type="button" data-dialog-close data-focus-target="#ch-email">Read chapter one
-          free</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Accessible Podcast Subscribe Dialog -->
-  <div class="dialog-backdrop" id="podcast-dialog" role="dialog" aria-modal="true" aria-labelledby="pod-dialog-title"
-    hidden>
-    <div class="dialog-panel">
-      <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog">&times;</button>
-      <p class="eyebrow">Small talk for large decisions</p>
-      <h3 id="pod-dialog-title">Listen &amp; subscribe</h3>
-      <p class="lede" data-pod-dialog-note>Forty minutes, once a fortnight. Subscribe in your preferred podcast app or
-        listen to Ep. 48 above.</p>
-      <ul class="dialog-list">
-        <li><span>Schedule</span><b>Fortnightly, Tuesdays</b></li>
-        <li><span>RSS feed</span><b>poojadharpure.example/podcast.xml</b></li>
-      </ul>
-      <div class="dialog-actions">
-        <button class="pill solid" type="button" data-copy-rss="https://poojadharpure.example/podcast.xml">Copy RSS feed
-          URL</button>
-        <button class="pill ghost" type="button" data-dialog-close>Back to player</button>
-      </div>
-    </div>
-  </div>
 
   <div class="wipe" aria-hidden="true"><span>Pooja Dharpure</span></div>
 </body>
