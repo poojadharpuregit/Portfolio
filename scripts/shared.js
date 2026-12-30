@@ -47,8 +47,20 @@ export function scrollToTarget(target) {
   }
 }
 
-/** Scroll to URL hash on load if present. */
+/** Scroll to URL hash on load, or reset to top on page refresh. */
 export function handleInitialHash() {
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  const isReload = navEntry?.type === 'reload';
+
+  if (isReload) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    window.scrollTo(0, 0);
+    return;
+  }
+
   if (location.hash.length > 1) {
     const target = document.querySelector(location.hash);
     if (target) {
