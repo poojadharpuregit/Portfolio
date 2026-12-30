@@ -62,10 +62,10 @@
   <link rel="stylesheet" href="styles/nav-footer.css" />
   <link rel="stylesheet" href="styles/hero.css" />
   <link rel="stylesheet" href="styles/about-speaking.css?v=9" />
-  <link rel="stylesheet" href="styles/programs-book.css?v=13" />
+  <link rel="stylesheet" href="styles/programs-book.css?v=14" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css" />
-  <link rel="stylesheet" href="styles/responsive.css?v=10" />
+  <link rel="stylesheet" href="styles/responsive.css?v=11" />
 
   <script type="module" src="scripts/main.js?v=3"></script>
 </head>
@@ -628,7 +628,7 @@
 
             <a class="proj-row" href="#proj-smartchef" data-reveal data-reveal-delay="0.06" data-title="SmartChef"
               data-cat="AI · Full Stack" data-stack="Python · React · FastAPI · Generative AI"
-              data-img="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg" data-pos="58% 40%">
+              data-img="assests/Smart%20Chef/chef1.png" data-pos="50% 50%">
               <span class="proj-row-num">02</span>
               <div class="proj-row-body">
                 <span class="proj-row-cat">AI · Python · React · FastAPI</span>
@@ -767,11 +767,22 @@
     <section class="prog" id="proj-smartchef">
       <div class="container prog-grid">
         <div class="prog-photo" data-reveal>
-          <figure class="photo" data-par style="aspect-ratio:4/5;">
-            <div class="ph-in"><img src="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg"
-                alt="SmartChef AI recipe generator" width="800" height="1000" loading="lazy" decoding="async"
-                style="object-position:58% 40%;" /></div>
-          </figure>
+          <div class="proj-slideshow" data-slideshow role="region" aria-label="SmartChef screenshots">
+            <figure class="proj-slide is-active">
+              <img src="assests/Smart%20Chef/chef1.png" alt="SmartChef AI recipe generator home view" width="1672" height="941" loading="eager" decoding="async" />
+            </figure>
+            <figure class="proj-slide">
+              <img src="assests/Smart%20Chef/chef2.png" alt="SmartChef personalized dish recommendations" width="1671" height="941" loading="eager" decoding="async" />
+            </figure>
+            <figure class="proj-slide">
+              <img src="assests/Smart%20Chef/chef3.png" alt="SmartChef step-by-step recipe instructions" width="1672" height="941" loading="eager" decoding="async" />
+            </figure>
+            <div class="proj-slide-dots">
+              <button class="proj-slide-dot" type="button" data-slide-dot="0" aria-label="Screenshot 1" aria-current="true"></button>
+              <button class="proj-slide-dot" type="button" data-slide-dot="1" aria-label="Screenshot 2"></button>
+              <button class="proj-slide-dot" type="button" data-slide-dot="2" aria-label="Screenshot 3"></button>
+            </div>
+          </div>
         </div>
         <div>
           <p class="eyebrow" data-reveal>AI · Python · React · FastAPI</p>

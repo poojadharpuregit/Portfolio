@@ -359,6 +359,11 @@
   gap: clamp(28px, 4.5vw, 72px);
 }
 
+#proj-smartchef .prog-grid {
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: clamp(28px, 4.5vw, 72px);
+}
+
 .proj-slideshow {
   position: relative;
   height: clamp(360px, 38vw, 480px);
