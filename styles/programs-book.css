@@ -8,6 +8,27 @@
   gap: clamp(16px, 2.4vw, 36px);
 }
 
+.pgrid-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.proj-stack {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-ink);
+  margin: 1.2em 0 1.3em;
+}
+
+.proj-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 1.5vw, 1.38rem);
+  color: var(--soft);
+  margin: -0.1em 0 0.8em;
+}
+
 .pcard {
   background: var(--paper);
   border-radius: var(--radius-md);
