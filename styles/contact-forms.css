@@ -145,6 +145,79 @@
   width: 100%;
 }
 
+.contact .form-card {
+  background: color-mix(in srgb, var(--bg) 12%, transparent);
+  color: var(--ink-light);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid var(--ink-light-28);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--ink-light-35);
+}
+
+.contact .form-card .field label {
+  color: var(--ink-light-76);
+}
+
+.contact .form-card .field input,
+.contact .form-card .field textarea,
+.contact .form-card .cselect-trigger {
+  color: var(--ink-light);
+  border-bottom-color: var(--ink-light-35);
+}
+
+.contact .form-card .field input:focus,
+.contact .form-card .field textarea:focus,
+.contact .form-card .cselect-trigger:focus,
+.contact .form-card .cselect-trigger:focus-visible,
+.contact .form-card .cselect.is-open .cselect-trigger {
+  border-color: var(--gold);
+  box-shadow: 0 1px 0 var(--gold);
+}
+
+.contact .form-card .cselect-chevron {
+  color: var(--ink-light-76);
+}
+
+.contact .form-card .cselect-trigger:hover .cselect-chevron,
+.contact .form-card .cselect.is-open .cselect-chevron {
+  color: var(--gold);
+}
+
+.contact .form-card .pill.solid {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.contact .form-card .pill.solid:hover {
+  background: var(--gold);
+  color: var(--fg);
+}
+
+.contact .form-card .cselect-menu {
+  background: color-mix(in srgb, var(--fg) 88%, transparent);
+  border-color: var(--ink-light-26);
+  color: var(--ink-light);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.contact .form-card .cselect-opt {
+  color: var(--ink-light);
+}
+
+.contact .form-card .cselect-opt.is-focused,
+.contact .form-card .cselect-opt:hover {
+  background: color-mix(in srgb, var(--gold) 18%, transparent);
+}
+
+.contact .form-card .cselect-opt[aria-selected="true"] {
+  background: color-mix(in srgb, var(--gold) 24%, transparent);
+}
+
+.contact .form-card .cselect-opt-check {
+  color: var(--gold);
+}
+
 .form-card .pill {
   margin-top: 8px;
 }

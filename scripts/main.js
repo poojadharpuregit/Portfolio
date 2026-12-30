@@ -209,29 +209,36 @@ function initHero(heroEl) {
 
 /** Staggered hero entrance sequence. */
 function playHeroIntro(heroEl) {
+  if (!heroEl) return gsap.timeline();
   const chars = $$('.ch', heroEl);
   const heroLine = $$('[data-hero-line]', heroEl);
   const nav = $$('.nav');
   const intros = $$('[data-intro]', heroEl);
 
   if (prefersReducedMotion()) {
-    gsap.set([...intros, ...heroLine, ...nav], { clearProps: 'all' });
+    const targets = [...intros, ...heroLine, ...nav];
+    if (targets.length) gsap.set(targets, { clearProps: 'all' });
     return gsap.timeline();
   }
 
-  gsap.set([...intros, ...heroLine], { opacity: 0, y: 16 });
-  gsap.set(chars, { yPercent: 115 });
-  gsap.set(nav, { opacity: 0, y: -10 });
+  const fadeTargets = [...intros, ...heroLine];
+  if (fadeTargets.length) gsap.set(fadeTargets, { opacity: 0, y: 16 });
+  if (chars.length) gsap.set(chars, { yPercent: 115 });
+  if (nav.length) gsap.set(nav, { opacity: 0, y: -10 });
 
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  tl.to(nav, { opacity: 1, y: 0, duration: 0.9 }, 0)
-    .to(chars, { yPercent: 0, duration: 1.25, stagger: 0.055, ease: 'expo.out' }, 0.05)
-    .to($('[data-intro="eyebrow"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 0.5)
-    .to(heroLine, { opacity: 1, y: 0, duration: 1 }, 0.7)
-    .to($('[data-intro="sub"]', heroEl), { opacity: 1, y: 0, duration: 0.9 }, 0.95)
-    .to($('[data-intro="cta"]', heroEl), { opacity: 1, y: 0, duration: 0.8 }, 1.15);
+  if (nav.length) tl.to(nav, { opacity: 1, y: 0, duration: 0.9 }, 0);
+  if (chars.length) tl.to(chars, { yPercent: 0, duration: 1.25, stagger: 0.055, ease: 'expo.out' }, 0.05);
 
+  const eyebrow = $('[data-intro="eyebrow"]', heroEl);
+  const sub = $('[data-intro="sub"]', heroEl);
+  const cta = $('[data-intro="cta"]', heroEl);
   const proof = $('[data-intro="proof"]', heroEl);
+
+  if (eyebrow) tl.to(eyebrow, { opacity: 1, y: 0, duration: 0.9 }, 0.5);
+  if (heroLine.length) tl.to(heroLine, { opacity: 1, y: 0, duration: 1 }, 0.7);
+  if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.9 }, 0.95);
+  if (cta) tl.to(cta, { opacity: 1, y: 0, duration: 0.8 }, 1.15);
   if (proof) tl.to(proof, { opacity: 1, y: 0, duration: 0.9 }, 1.4);
   return tl;
 }
