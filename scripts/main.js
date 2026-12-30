@@ -509,6 +509,110 @@ function initPlayer(section) {
   });
 }
 
+/** Interactive sticky project preview stage synchronized with project index rows. */
+function initProjectIndex(section) {
+  if (!section) return;
+  const rows = $$('.proj-row', section);
+  const preview = $('[data-proj-preview]', section);
+  const img = $('[data-preview-img]', section);
+  const cat = $('[data-preview-cat]', section);
+  const title = $('[data-preview-title]', section);
+  const desc = $('[data-preview-desc]', section);
+  const stack = $('[data-preview-stack]', section);
+  const link = $('[data-preview-link]', section);
+  if (!rows.length || !preview) return;
+
+  let activeIdx = 0;
+  let swapTimer = 0;
+  let autoTimer = 0;
+  let inView = false;
+  let paused = false;
+
+  const activate = (row) => {
+    const idx = rows.indexOf(row);
+    if (idx === -1 || idx === activeIdx) return;
+    activeIdx = idx;
+    rows.forEach((r, i) => r.classList.toggle('is-active', i === activeIdx));
+
+    const apply = () => {
+      if (img && row.dataset.img) {
+        img.src = row.dataset.img;
+        img.alt = `${row.dataset.title || 'Project'} preview`;
+        img.style.objectPosition = row.dataset.pos || '50% 50%';
+      }
+      if (cat) cat.textContent = row.dataset.cat || '';
+      if (title) title.textContent = row.dataset.title || '';
+      if (desc) desc.textContent = row.dataset.desc || '';
+      if (stack) stack.textContent = row.dataset.stack || '';
+      if (link) link.setAttribute('href', row.getAttribute('href') || '#projects');
+      preview.classList.remove('is-swapping');
+    };
+
+    if (prefersReducedMotion()) {
+      apply();
+      return;
+    }
+
+    clearTimeout(swapTimer);
+    preview.classList.add('is-swapping');
+    swapTimer = window.setTimeout(apply, 140);
+  };
+
+  const stopAuto = () => {
+    clearInterval(autoTimer);
+    autoTimer = 0;
+  };
+
+  const startAuto = () => {
+    stopAuto();
+    if (prefersReducedMotion() || !inView || paused || document.hidden) return;
+    autoTimer = window.setInterval(() => {
+      activate(rows[(activeIdx + 1) % rows.length]);
+    }, 1000);
+  };
+
+  new IntersectionObserver((entries) => {
+    inView = entries[0]?.isIntersecting ?? false;
+    if (inView) startAuto();
+    else stopAuto();
+  }).observe(section);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
+
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', () => {
+      paused = true;
+      stopAuto();
+      activate(row);
+    });
+    row.addEventListener('pointerleave', () => {
+      paused = false;
+      startAuto();
+    });
+    row.addEventListener('focus', () => {
+      paused = true;
+      stopAuto();
+      activate(row);
+    });
+    row.addEventListener('blur', () => {
+      paused = false;
+      startAuto();
+    });
+  });
+
+  preview.addEventListener('pointerenter', () => {
+    paused = true;
+    stopAuto();
+  });
+  preview.addEventListener('pointerleave', () => {
+    paused = false;
+    startAuto();
+  });
+}
+
 /** Duplicate marquee items once for a seamless infinite loop. */
 function initSkills(section) {
   const track = $('[data-marquee-track]', section);
@@ -533,6 +637,7 @@ async function boot() {
   initParallax();
   initReveals();
   initSkills($('#skills'));
+  initProjectIndex($('#projects'));
   initStrip($('[data-strip]'));
   initTrail($('#speaking'), HOME_CONFIG.speakingTrail);
   initBook3D($('#book'));

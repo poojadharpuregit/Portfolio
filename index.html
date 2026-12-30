@@ -62,10 +62,10 @@
   <link rel="stylesheet" href="styles/nav-footer.css" />
   <link rel="stylesheet" href="styles/hero.css" />
   <link rel="stylesheet" href="styles/about-speaking.css?v=9" />
-  <link rel="stylesheet" href="styles/programs-book.css?v=3" />
+  <link rel="stylesheet" href="styles/programs-book.css?v=4" />
   <link rel="stylesheet" href="styles/quotes-podcast.css" />
   <link rel="stylesheet" href="styles/contact-forms.css" />
-  <link rel="stylesheet" href="styles/responsive.css?v=8" />
+  <link rel="stylesheet" href="styles/responsive.css?v=9" />
 
   <script type="module" src="scripts/main.js"></script>
 </head>
@@ -596,64 +596,119 @@
 
     <section class="sec projects" id="projects">
       <div class="container">
-        <div class="sec-head">
-          <div>
-            <h2 class="h2" data-lines>Selected <em>engineering</em> work.</h2>
+        <div class="proj-index-head">
+          <h2 class="h2" data-lines>Selected <em>engineering</em> work.</h2>
+          <div class="proj-index-meta" data-reveal>
+            <span class="proj-count-pill">04 Featured Builds</span>
+            <p class="proj-index-hint">Hover to preview · Click to jump to details</p>
           </div>
         </div>
 
-        <div class="pgrid pgrid-4">
-          <article class="pcard" data-reveal data-reveal-delay="0">
-            <a href="#proj-civicconnect" aria-label="CivicConnect AI project details">
-              <div class="pbody">
-                <span class="eyebrow">01 · CivicTech · AI · Geolocation · Full Stack</span>
-                <h3>CivicConnect AI</h3>
-                <p>Multilingual civic governance platform with voice input, browser OCR, ML triage, geospatial heatmaps,
-                  and an AI chatbot.</p>
-                <div class="pfoot"><b>FastAPI · Scikit-learn · Leaflet</b><span class="more">Details <i
-                      aria-hidden="true">&#8595;</i></span></div>
+        <div class="proj-showcase">
+          <div class="proj-rows">
+            <a class="proj-row is-active" href="#proj-civicconnect" data-reveal data-reveal-delay="0"
+              data-title="CivicConnect AI"
+              data-cat="CivicTech · AI · Geolocation"
+              data-desc="Multilingual civic governance platform with voice input, browser OCR, ML triage, geospatial heatmaps, and an AI chatbot."
+              data-stack="Python · FastAPI · Scikit-learn · Leaflet"
+              data-img="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg"
+              data-pos="70% 36%">
+              <span class="proj-row-num">01</span>
+              <div class="proj-row-body">
+                <span class="proj-row-cat">CivicTech · AI · Geolocation · Full Stack</span>
+                <div class="proj-row-title">
+                  <h3>CivicConnect AI</h3>
+                  <span class="proj-row-sub">Your Voice. Our Action.</span>
+                </div>
+                <p class="proj-row-desc">Multilingual civic governance with voice input, browser OCR, ML triage, and geospatial heatmaps.</p>
+                <div class="proj-row-tags">
+                  <span>Python</span><span>FastAPI</span><span>Scikit-learn</span><span>Leaflet</span><span>Tesseract.js</span>
+                </div>
               </div>
+              <span class="proj-row-arrow" aria-hidden="true">&#8595;</span>
             </a>
-          </article>
 
-          <article class="pcard" data-reveal data-reveal-delay="0.08">
-            <a href="#proj-smartchef" aria-label="SmartChef project details">
-              <div class="pbody">
-                <span class="eyebrow">02 · AI · Python · React · FastAPI</span>
-                <h3>SmartChef</h3>
-                <p>AI-Based Smart Recipe Generator crafting personalized dishes and step-by-step instructions from
-                  available ingredients.</p>
-                <div class="pfoot"><b>Python · React · FastAPI</b><span class="more">Details <i
-                      aria-hidden="true">&#8595;</i></span></div>
+            <a class="proj-row" href="#proj-smartchef" data-reveal data-reveal-delay="0.06"
+              data-title="SmartChef"
+              data-cat="AI · Full Stack"
+              data-desc="AI-Based Smart Recipe Generator crafting personalized dishes, ingredient lists, and step-by-step instructions."
+              data-stack="Python · React · FastAPI · Generative AI"
+              data-img="https://www.draftly.space/preset-sites/ada-okafor/media/workshop.jpg"
+              data-pos="58% 40%">
+              <span class="proj-row-num">02</span>
+              <div class="proj-row-body">
+                <span class="proj-row-cat">AI · Python · React · FastAPI</span>
+                <div class="proj-row-title">
+                  <h3>SmartChef</h3>
+                  <span class="proj-row-sub">AI-Based Smart Recipe Generator</span>
+                </div>
+                <p class="proj-row-desc">Personalized recipe generation and tailored cooking instructions from available ingredients.</p>
+                <div class="proj-row-tags">
+                  <span>Python</span><span>React</span><span>FastAPI</span><span>Generative AI</span>
+                </div>
               </div>
+              <span class="proj-row-arrow" aria-hidden="true">&#8595;</span>
             </a>
-          </article>
 
-          <article class="pcard" data-reveal data-reveal-delay="0.16">
-            <a href="#proj-lakewatch" aria-label="Jeevan LakeWatch project details">
-              <div class="pbody">
-                <span class="eyebrow">03 · Environmental Tech · Geolocation · Full Stack</span>
-                <h3>Jeevan LakeWatch</h3>
-                <p>Geolocation-verified lake issue reporting platform enforcing 100m Haversine proximity validation and
-                  photo evidence tracking.</p>
-                <div class="pfoot"><b>Flask · Firebase · Geolocation</b><span class="more">Details <i
-                      aria-hidden="true">&#8595;</i></span></div>
+            <a class="proj-row" href="#proj-lakewatch" data-reveal data-reveal-delay="0.12"
+              data-title="Jeevan LakeWatch"
+              data-cat="Environmental Tech · Geolocation"
+              data-desc="Geolocation-verified lake issue reporting platform enforcing a 100m Haversine proximity threshold and photo evidence."
+              data-stack="Flask · JavaScript · Firebase · Firestore"
+              data-img="https://www.draftly.space/preset-sites/ada-okafor/media/meadow-standing.jpg"
+              data-pos="62% 35%">
+              <span class="proj-row-num">03</span>
+              <div class="proj-row-body">
+                <span class="proj-row-cat">Environmental Tech · Geolocation · Full Stack</span>
+                <div class="proj-row-title">
+                  <h3>Jeevan LakeWatch</h3>
+                </div>
+                <p class="proj-row-desc">Lake issue reporting platform with 100m Haversine geo-verification and webcam evidence capture.</p>
+                <div class="proj-row-tags">
+                  <span>Flask</span><span>JavaScript</span><span>Firebase Auth</span><span>Cloud Firestore</span>
+                </div>
               </div>
+              <span class="proj-row-arrow" aria-hidden="true">&#8595;</span>
             </a>
-          </article>
 
-          <article class="pcard" data-reveal data-reveal-delay="0.24">
-            <a href="#proj-aivoa" aria-label="Aivoa project details">
-              <div class="pbody">
-                <span class="eyebrow">04 · PharmaTech · Generative AI · Workflow Automation</span>
-                <h3>Aivoa</h3>
-                <p>AI-powered Customer Complaint Management System automating pharmaceutical extraction, classification,
-                  and compliance workflows.</p>
-                <div class="pfoot"><b>React · FastAPI · LangGraph</b><span class="more">Details <i
-                      aria-hidden="true">&#8595;</i></span></div>
+            <a class="proj-row" href="#proj-aivoa" data-reveal data-reveal-delay="0.18"
+              data-title="Aivoa"
+              data-cat="PharmaTech · Generative AI"
+              data-desc="AI-powered Customer Complaint Management System automating pharmaceutical extraction, classification, and regulatory compliance."
+              data-stack="React · TypeScript · FastAPI · LangGraph · Groq"
+              data-img="https://www.draftly.space/preset-sites/ada-okafor/media/hands-notebook.jpg"
+              data-pos="50% 50%">
+              <span class="proj-row-num">04</span>
+              <div class="proj-row-body">
+                <span class="proj-row-cat">PharmaTech · Generative AI · Workflow Automation</span>
+                <div class="proj-row-title">
+                  <h3>Aivoa</h3>
+                </div>
+                <p class="proj-row-desc">Pharmaceutical complaint management powered by LangGraph, LangChain, Groq, and PostgreSQL.</p>
+                <div class="proj-row-tags">
+                  <span>React</span><span>TypeScript</span><span>FastAPI</span><span>PostgreSQL</span><span>LangGraph</span>
+                </div>
               </div>
+              <span class="proj-row-arrow" aria-hidden="true">&#8595;</span>
             </a>
-          </article>
+          </div>
+
+          <aside class="proj-preview" data-proj-preview data-reveal data-reveal-delay="0.1">
+            <div class="proj-preview-media">
+              <img src="https://www.draftly.space/preset-sites/ada-okafor/media/speaking.jpg"
+                alt="CivicConnect AI preview" width="800" height="600" loading="lazy" decoding="async"
+                style="object-position:70% 36%;" data-preview-img />
+              <span class="proj-preview-badge" data-preview-cat>CivicTech · AI · Geolocation</span>
+            </div>
+            <div class="proj-preview-body">
+              <h3 data-preview-title>CivicConnect AI</h3>
+              <p data-preview-desc>Multilingual civic governance platform with voice input, browser OCR, ML triage, geospatial heatmaps, and an AI chatbot.</p>
+              <div class="proj-preview-foot">
+                <span class="proj-preview-stack" data-preview-stack>Python · FastAPI · Scikit-learn · Leaflet</span>
+                <a class="pill gold" href="#proj-civicconnect" data-preview-link>Explore <span class="arrow" aria-hidden="true">&#8595;</span></a>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

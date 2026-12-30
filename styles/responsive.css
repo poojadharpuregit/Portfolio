@@ -11,8 +11,18 @@
   }
 
   .exp-edu-grid,
+  .proj-showcase,
   .principles {
     grid-template-columns: 1fr;
+  }
+
+  .proj-preview {
+    position: static;
+  }
+
+  .proj-index-meta {
+    justify-items: start;
+    text-align: left;
   }
 
   .bento-frontend,
@@ -159,6 +169,16 @@
 
   .scard {
     width: 72vw;
+  }
+
+  .proj-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px 14px;
+  }
+
+  .proj-row-num {
+    grid-column: 1 / -1;
+    font-size: 1.3rem;
   }
 }
 
