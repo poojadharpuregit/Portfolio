@@ -968,23 +968,46 @@
 
 /* Closing Thank You Band */
 .thankyou {
-  padding: clamp(56px, 8vw, 110px) 0;
+  padding: clamp(64px, 8vw, 116px) 0;
   background: var(--gold-tint);
   border-top: 1px solid var(--line);
 }
 
 .thankyou-wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: clamp(24px, 5vw, 64px);
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
 }
 
-.thankyou-wrap .h2 {
-  max-width: 14em;
+.thankyou-head .h2 {
+  max-width: 10ch;
 }
 
-.thankyou-wrap .lede {
-  margin-bottom: 0;
+.thankyou-body {
+  display: grid;
+  gap: 1.05em;
+  max-width: 60ch;
+}
+
+.thankyou-body p {
+  margin: 0;
+  color: var(--soft);
+  line-height: 1.65;
+}
+
+.thankyou-body .lede {
+  color: var(--fg);
+  max-width: none;
+}
+
+@media (max-width: 900px) {
+  .thankyou-wrap {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .thankyou-head .h2 {
+    max-width: none;
+  }
 }

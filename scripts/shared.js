@@ -225,7 +225,208 @@ export function initChrome() {
     }
   });
 
+  initCustomSelects();
+
   return { nav, wipe };
+}
+
+/** Progressively enhance native <select> elements into themed accessible listboxes. */
+function initCustomSelects() {
+  const selects = $$('.field select');
+  if (!selects.length) return;
+
+  const instances = [];
+
+  const closeAll = (except = null) => {
+    instances.forEach((inst) => {
+      if (inst !== except) inst.close(false);
+    });
+  };
+
+  selects.forEach((select) => {
+    if (select.dataset.enhanced) return;
+    select.dataset.enhanced = '1';
+
+    const field = select.closest('.field');
+    const label = select.id ? document.querySelector(`label[for="${select.id}"]`) : null;
+    const options = Array.from(select.options);
+    if (!options.length) return;
+
+    select.classList.add('sr-only-select');
+    select.tabIndex = -1;
+    select.setAttribute('aria-hidden', 'true');
+
+    const wrap = document.createElement('div');
+    wrap.className = 'cselect';
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'cselect-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    if (label) {
+      if (!label.id) label.id = `${select.id || 'sel'}-lbl`;
+      trigger.setAttribute('aria-labelledby', label.id);
+    }
+
+    const valueSpan = document.createElement('span');
+    valueSpan.className = 'cselect-value';
+
+    const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    chevron.setAttribute('class', 'cselect-chevron');
+    chevron.setAttribute('viewBox', '0 0 12 8');
+    chevron.setAttribute('aria-hidden', 'true');
+    const chevPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    chevPath.setAttribute('d', 'M1 1.5 6 6.5 11 1.5');
+    chevPath.setAttribute('fill', 'none');
+    chevPath.setAttribute('stroke', 'currentColor');
+    chevPath.setAttribute('stroke-width', '1.4');
+    chevPath.setAttribute('stroke-linecap', 'round');
+    chevPath.setAttribute('stroke-linejoin', 'round');
+    chevron.appendChild(chevPath);
+
+    trigger.append(valueSpan, chevron);
+
+    const menu = document.createElement('ul');
+    menu.className = 'cselect-menu';
+    menu.setAttribute('role', 'listbox');
+    menu.tabIndex = -1;
+    menu.hidden = true;
+    if (label?.id) menu.setAttribute('aria-labelledby', label.id);
+
+    let focusedIdx = Math.max(0, select.selectedIndex);
+    const items = options.map((opt, idx) => {
+      const li = document.createElement('li');
+      li.className = 'cselect-opt';
+      li.setAttribute('role', 'option');
+      li.dataset.value = opt.value;
+      li.id = `${select.id || 'cselect'}-opt-${idx}`;
+
+      const text = document.createElement('span');
+      text.className = 'cselect-opt-label';
+      text.textContent = opt.textContent;
+
+      const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      check.setAttribute('class', 'cselect-opt-check');
+      check.setAttribute('viewBox', '0 0 12 12');
+      check.setAttribute('aria-hidden', 'true');
+      const chkPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      chkPath.setAttribute('d', 'M2.2 6.4 4.8 9l5-5.6');
+      chkPath.setAttribute('fill', 'none');
+      chkPath.setAttribute('stroke', 'currentColor');
+      chkPath.setAttribute('stroke-width', '1.6');
+      chkPath.setAttribute('stroke-linecap', 'round');
+      chkPath.setAttribute('stroke-linejoin', 'round');
+      check.appendChild(chkPath);
+
+      li.append(text, check);
+      menu.appendChild(li);
+      return li;
+    });
+
+    const syncUI = () => {
+      const selIdx = Math.max(0, select.selectedIndex);
+      const current = options[selIdx];
+      valueSpan.textContent = current ? current.textContent : '';
+      items.forEach((li, i) => {
+        const selected = i === selIdx;
+        li.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+    };
+
+    const highlight = (idx) => {
+      focusedIdx = (idx + items.length) % items.length;
+      items.forEach((li, i) => li.classList.toggle('is-focused', i === focusedIdx));
+      menu.setAttribute('aria-activedescendant', items[focusedIdx].id);
+    };
+
+    const open = () => {
+      closeAll(inst);
+      menu.hidden = false;
+      requestAnimationFrame(() => wrap.classList.add('is-open'));
+      trigger.setAttribute('aria-expanded', 'true');
+      highlight(Math.max(0, select.selectedIndex));
+    };
+
+    const close = (returnFocus = true) => {
+      if (menu.hidden) return;
+      wrap.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      menu.hidden = true;
+      if (returnFocus) trigger.focus();
+    };
+
+    const choose = (idx) => {
+      if (idx < 0 || idx >= options.length) return;
+      select.selectedIndex = idx;
+      syncUI();
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      close(true);
+    };
+
+    const inst = { wrap, close };
+    instances.push(inst);
+
+    syncUI();
+    select.after(wrap);
+    wrap.append(trigger, menu);
+
+    if (label) {
+      label.addEventListener('click', (e) => {
+        e.preventDefault();
+        trigger.focus();
+      });
+    }
+
+    trigger.addEventListener('click', () => {
+      if (menu.hidden) open();
+      else close(false);
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        if (menu.hidden) {
+          open();
+        } else if (e.key === 'ArrowDown') {
+          highlight(focusedIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+          highlight(focusedIdx - 1);
+        } else {
+          choose(focusedIdx);
+        }
+      } else if (e.key === 'Escape' && !menu.hidden) {
+        e.preventDefault();
+        close(true);
+      } else if (e.key === 'Home' && !menu.hidden) {
+        e.preventDefault();
+        highlight(0);
+      } else if (e.key === 'End' && !menu.hidden) {
+        e.preventDefault();
+        highlight(items.length - 1);
+      } else if (e.key === 'Tab' && !menu.hidden) {
+        close(false);
+      }
+    });
+
+    items.forEach((li, idx) => {
+      li.addEventListener('pointerenter', () => highlight(idx));
+      li.addEventListener('click', () => choose(idx));
+    });
+
+    select.addEventListener('change', syncUI);
+    field?.closest('form')?.addEventListener('reset', () => {
+      requestAnimationFrame(syncUI);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.cselect')) closeAll();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
 }
 
 /** Accessible modal dialog controller (Escape, outside click, focus trap, focus return). */
