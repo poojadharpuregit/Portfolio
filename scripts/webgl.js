@@ -3,7 +3,7 @@
  * Draggable Speaking Strip & Pointer Image Trail
  */
 
-import { $, $$, gsap, prefersReducedMotion } from './shared.js';
+import { $, $$, gsap, prefersReducedMotion } from './shared.js?v=2';
 
 const hexToRgb01 = (hex) => {
   const clean = hex.replace('#', '');

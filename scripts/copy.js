@@ -35,7 +35,7 @@ export const BRAND = {
   github: 'https://github.com/poojadharpuregit',
   city: 'Nagpur, India',
   year: '2026',
-  endpoint: '', // Set an API endpoint URL here when wiring live form submission
+  endpoint: 'https://formsubmit.co/ajax/poojadharpure.mail@gmail.com',
 };
 
 export const HOME_CONFIG = {

@@ -16,9 +16,9 @@ import {
   initReveals,
   initAccordion,
   bindForm,
-} from './shared.js';
+} from './shared.js?v=2';
 import { createStage, LOOKS, initTrail } from './webgl.js';
-import { MEDIA, SPEAKING_CONFIG } from './copy.js';
+import { MEDIA, SPEAKING_CONFIG } from './copy.js?v=2';
 
 async function initSpeakingHero() {
   const canvas = $('.phero canvas.stage');

@@ -17,10 +17,10 @@ import {
   initReveals,
   initDialogs,
   bindForm,
-} from './shared.js';
+} from './shared.js?v=2';
 import { createStage, LOOKS, initStrip, initTrail } from './webgl.js';
 import { initVariableWeight } from './weight.js';
-import { BRAND, MEDIA, HOME_CONFIG } from './copy.js';
+import { BRAND, MEDIA, HOME_CONFIG } from './copy.js?v=2';
 
 const DEBUG_MATTE = new URLSearchParams(location.search).has('matte');
 const LANDSCAPE_BOX = [0.705, 0.28, 0.125, 0.24];

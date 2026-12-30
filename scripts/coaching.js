@@ -18,9 +18,9 @@ import {
   initReveals,
   initAccordion,
   bindForm,
-} from './shared.js';
+} from './shared.js?v=2';
 import { initVariableWeight } from './weight.js';
-import { COACHING_CONFIG } from './copy.js';
+import { COACHING_CONFIG } from './copy.js?v=2';
 
 /** Generate the next N weekdays for discovery call time slots. */
 function getNextWeekdays(count) {

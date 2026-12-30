@@ -5,7 +5,7 @@
 import gsap from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js';
 import { ScrollTrigger } from 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js';
 import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm';
-import { BRAND } from './copy.js';
+import { BRAND } from './copy.js?v=2';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -906,18 +906,62 @@ export function bindForm(form, rules, sendingLabel = 'Sending', onSubmitData) {
     const data = Object.fromEntries(new FormData(form).entries());
     onSubmitData?.(data);
 
+    const subject = encodeURIComponent(`Portfolio Enquiry: ${data.topic || 'Contact'}`);
+    const body = encodeURIComponent(
+      `Name: ${data.name || ''}\nEmail: ${data.email || ''}\nTopic: ${data.topic || ''}\n\n${data.message || ''}`
+    );
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BRAND.email)}&su=${subject}&body=${body}`;
+
+    let statusMessage = 'Thank you. Pooja reads every note herself and will reply soon.';
+
     try {
       if (BRAND.endpoint) {
-        await fetch(BRAND.endpoint, {
+        const res = await fetch(BRAND.endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: data.name || '',
+            email: data.email || '',
+            topic: data.topic || '',
+            message: data.message || '',
+            _subject: `Portfolio Enquiry: ${data.topic || 'Contact'}`,
+            _replyto: data.email || '',
+            _template: 'table',
+            _captcha: 'false',
+          }),
         });
+        const json = await res.json().catch(() => null);
+        const msg = String(json?.message || '');
+        if (/activat/i.test(msg)) {
+          statusMessage = `One-time setup: FormSubmit sent an activation email to ${BRAND.email} (check Inbox or Spam). Click Activate Form once so all future messages deliver directly.`;
+        } else if (!res.ok || (json?.success !== 'true' && json?.success !== true)) {
+          throw new Error(msg || `HTTP ${res.status}`);
+        }
       } else {
         await new Promise((resolve) => setTimeout(resolve, 650));
       }
     } catch {
-      // Simulated local submission fallback
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = defaultBtnText;
+      }
+      let netErr = $('.form-net-err', form);
+      if (!netErr) {
+        netErr = document.createElement('p');
+        netErr.className = 'err form-net-err';
+        netErr.setAttribute('role', 'alert');
+        netErr.style.marginTop = '10px';
+        form.appendChild(netErr);
+      }
+      netErr.innerHTML = `Could not send automatically right now. <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Send directly via Gmail</a>.`;
+      return;
+    }
+
+    if (okEl) {
+      okEl.textContent = statusMessage;
     }
 
     const finish = () => {

@@ -2,7 +2,7 @@
  * Variable Font Proximity & Breathing Weight Effect (Fraunces SOFT/wght)
  */
 
-import { gsap, prefersReducedMotion } from './shared.js';
+import { gsap, prefersReducedMotion } from './shared.js?v=2';
 
 export function initVariableWeight(el, words, opts = {}) {
   const minW = opts.min ?? 300;
